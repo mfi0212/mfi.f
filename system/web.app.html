@@ -1,7 +1,7 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>BS&amp;MFI Web</title>
+  <title>BS&MFI | System Web app</title>
   <link rel="icon" href="mfi.logo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -129,7 +129,7 @@ input#password-input {
   background: var(--bg-secondary);
   border-bottom: 1px solid rgba(255,255,255,0.05);
   position: sticky;
-  top: 0;
+  top: 0;    text-align: center;
   z-index: 5;
 }
 .sidebar-header .title {
@@ -385,7 +385,7 @@ body.mobile-main-open #main-panel {
   display: flex; flex-direction: column; height: 100%; min-height: 0;
 }
 .chat-messages {
-  flex: 1; overflow-y: auto; padding: 12px 10px 8px;
+  flex: 1; overflow-y: auto; padding: 10px;
   display: flex; flex-direction: column; gap: 6px;
   -webkit-overflow-scrolling: touch;
   background-position: center; background-size: cover; background-repeat: no-repeat;
@@ -404,7 +404,7 @@ body.mobile-main-open #main-panel {
 }
 .msg.user {
   align-self: flex-end;
-  background: var(--bubble-user);
+  background: var(--primary);
   border-bottom-right-radius: 4px;
   color: #fff;
 }
@@ -450,7 +450,7 @@ body.light .msg.user { color: #fff; background: var(--bubble-user); }
   background: var(--primary); color: #fff;
   display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
 }
-#chat-send-btn svg { width: 20px; height: 20px; stroke: #fff; fill: none; }
+#chat-send-btn svg { width: 20px; height: 20px; fill: #fff; }
 
 .chat-service-menu {
   position: absolute; bottom: 100%; left: 8px; right: 8px;
@@ -539,8 +539,13 @@ body.light .msg.user { color: #fff; background: var(--bubble-user); }
 .chat-solution-ad-copy span { font-size: 11px; color: var(--text-secondary); }
 .chat-share-row { padding: 4px 10px 8px; text-align: center; }
 .chat-share-btn {
-  width: 100%; max-width: 320px; padding: 12px; border: none; border-radius: 12px;
-  background: var(--bg-tertiary); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+ width: 100%;
+    border: none;
+    background: transparent;
+    color: red;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
 }
 
 /* ========== PAGE CONTENT (main panel) ========== */
@@ -1094,7 +1099,7 @@ function openChat(index) {
   const actions = document.getElementById("main-actions");
   actions.innerHTML = `
     <button type="button" id="main-share-btn" title="Share">
-     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M7.29,14.71Q7,14.43 7,14V9Q7,8.17 7.59,7.59T9,7h8.15L15.28,5.13q-0.3-0.3-0.3-0.71t0.3-0.71t0.71-0.3T16.7,3.7l3.6,3.6Q20.6,7.6 20.6,8T20.3,8.7l-3.6,3.6q-0.27,0.28-0.69,0.29T15.3,12.3t-0.31-0.71q-0.01-0.41 0.29-0.71L17.15,9H9v5q0,0.42-0.29,0.71T8,15q-0.42,0-0.71-0.29ZM5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.57 3.29,4.29T4,4T4.71,4.29T5,5V19H17V16q0-0.43 0.29-0.71T18,15t0.71,0.29T19,16v3q0,0.82-0.59,1.41T17,21H5Z"/></svg>
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M17,22q-1.25,0-2.13-0.88T14,19q0-0.15 0.08-0.7L7.05,14.2q-0.4,0.38-0.93,0.59T5,15q-1.25,0-2.13-0.88T2,12T2.88,9.88T5,9Q5.6,9 6.13,9.21T7.05,9.8l7.03-4.1q-0.05-0.18-0.06-0.34T14,5q0-1.25 0.88-2.13T17,2t2.13,0.88T20,5T19.13,7.13T17,8q-0.6,0-1.13-0.21T14.95,7.2L7.93,11.3q0.05,0.18 0.06,0.34T8,12T7.99,12.36T7.93,12.7l7.03,4.1q0.4-0.38 0.92-0.59T17,16q1.25,0 2.13,0.88T20,19t-0.88,2.13T17,22Z"/></svg>
      </button>`;
   document.getElementById("main-share-btn").onclick = () => shareLoanDetails(loan, index);
 
@@ -1452,15 +1457,15 @@ function createChatControls() {
         <div id="chat-service-options"></div>
       </div>
       <div class="chat-toolbar">
-        <button type="button" class="chat-icon-btn" id="chat-menu-btn" title="Menu">${CHAT_ICONS.menu}</button>
+        <button type="button" class="chat-icon-btn" id="chat-menu-btn" title="Menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,18q-0.42,0-0.71-0.29Q3,17.43 3,17t0.29-0.71T4,16H20q0.43,0 0.71,0.29T21,17t-0.29,0.71T20,18H4Zm0-5q-0.42,0-0.71-0.29Q3,12.43 3,12t0.29-0.71T4,11H20q0.43,0 0.71,0.29T21,12t-0.29,0.71T20,13H4ZM4,8Q3.58,8 3.29,7.71Q3,7.43 3,7T3.29,6.29T4,6H20q0.43,0 0.71,0.29T21,7T20.71,7.71T20,8H4Z"/></svg></button>
         <button type="button" class="chat-icon-btn" id="chat-image-btn" title="Upload image">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5.31,20.5q-0.76,0-1.28-0.52T3.5,18.69V5.31q0-0.76 0.52-1.28T5.31,3.5H18.69q0.76,0 1.28,0.52T20.5,5.31V18.69q0,0.76-0.52,1.28T18.69,20.5H5.31Zm0-1.5H18.69q0.12,0 0.21-0.1T19,18.69V5.31q0-0.12-0.1-0.21T18.69,5H5.31Q5.19,5 5.1,5.1T5,5.31V18.69q0,0.12 0.1,0.21T5.31,19Z"/></svg>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3H19q0.83,0 1.41,0.59T21,5V19q0,0.82-0.59,1.41T19,21H5Zm2-4H17q0.3,0 0.45-0.27T17.4,16.2l-2.75-3.68q-0.15-0.2-0.4-0.2t-0.4,0.2L11.25,16L9.4,13.52q-0.15-0.2-0.4-0.2t-0.4,0.2l-2,2.68q-0.2,0.25-0.05,0.53T7,17Z"/></svg>
+          </button>
         <input type="text" id="chat-service-input" placeholder="Service" autocomplete="off">
         <button type="button" class="chat-icon-btn" id="chat-save-toggle" title="Save chat">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12,17.46l-3.97,1.7q-0.9,0.39-1.72-0.15T5.5,17.51V5.31q0-0.76 0.52-1.28T7.31,3.5h9.38q0.76,0 1.28,0.52T18.5,5.31V17.51q0,0.97-0.81,1.5t-1.72,0.15L12,17.46Z"/></svg>
         </button>
-        <button type="button" id="chat-send-btn" title="Send">${CHAT_ICONS.send}</button>
+        <button type="button" id="chat-send-btn" title="Send"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4.4,19.43q-0.5,0.2-0.95-0.09T3,18.5V14l8-2L3,10V5.5Q3,4.95 3.45,4.66Q3.9,4.38 4.4,4.57l15.4,6.5q0.63,0.28 0.63,0.93T19.8,12.93L4.4,19.43Z"/></svg></button>
       </div>
       <div id="chat-suggestions" class="chat-suggestions" hidden></div>
     </div>`;
