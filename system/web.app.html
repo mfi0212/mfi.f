@@ -150,7 +150,7 @@ input#password-input {
 .sidebar-header-btn {
   width: 40px; height: 40px; border-radius: 50%; border: none;
   background: transparent; color: var(--text); display: flex;
-  align-items: center; justify-content: center; cursor: pointer;
+  align-items: center; justify-content: center; cursor: pointer;    display: none;
 }
 .sidebar-header-btn:hover { background: var(--bg-hover); }
 .sidebar-header-btn svg { width: 22px; height: 22px; fill: var(--text); }
@@ -1094,8 +1094,8 @@ function openChat(index) {
   const actions = document.getElementById("main-actions");
   actions.innerHTML = `
     <button type="button" id="main-share-btn" title="Share">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.31,21.5q-0.76,0-1.28-0.52T4.5,19.69V10.31q0-0.76 0.52-1.28T6.31,8.5H8.12q0.32,0 0.53,0.22T8.87,9.25T8.65,9.78T8.12,10H6.31Q6.19,10 6.1,10.1T6,10.31v9.38q0,0.12 0.1,0.21T6.31,20H17.69q0.12,0 0.21-0.1T18,19.69V10.31q0-0.12-0.1-0.21T17.69,10H15.88q-0.32,0-0.53-0.22T15.13,9.25t0.22-0.53T15.88,8.5h1.81q0.76,0 1.28,0.52t0.52,1.28v9.38q0,0.76-0.52,1.28T17.69,21.5H6.31Z"/></svg>
-    </button>`;
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M7.29,14.71Q7,14.43 7,14V9Q7,8.17 7.59,7.59T9,7h8.15L15.28,5.13q-0.3-0.3-0.3-0.71t0.3-0.71t0.71-0.3T16.7,3.7l3.6,3.6Q20.6,7.6 20.6,8T20.3,8.7l-3.6,3.6q-0.27,0.28-0.69,0.29T15.3,12.3t-0.31-0.71q-0.01-0.41 0.29-0.71L17.15,9H9v5q0,0.42-0.29,0.71T8,15q-0.42,0-0.71-0.29ZM5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.57 3.29,4.29T4,4T4.71,4.29T5,5V19H17V16q0-0.43 0.29-0.71T18,15t0.71,0.29T19,16v3q0,0.82-0.59,1.41T17,21H5Z"/></svg>
+     </button>`;
   document.getElementById("main-share-btn").onclick = () => shareLoanDetails(loan, index);
 
   loadChatStorage();
