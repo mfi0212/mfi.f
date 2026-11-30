@@ -2280,12 +2280,13 @@ button#chat-menu-btn {
     margin-top: 5px;
     padding: 10px;
     border: none;
-    border-radius: 10px 10px 15px 15px;
     background: red;
     color: white;
     cursor: pointer;
     font-size: 14px;
     width: 100%;
+    border-radius: 45px 45px 5.573rem 5.573rem;
+    corner-shape: squircle;
     }
 
     #chat-messages {
@@ -2434,10 +2435,10 @@ function renderSingleChatMessage(message) {
     img.src = message.content;
     img.alt = "Uploaded image";
     img.style.cssText = `
-     display: block;
+    display: block;
     object-fit: contain;
     width: 100%;
-    border-radius: 1.573rem;
+    border-radius: 1.573rem 1.573rem 15px 15px;
     corner-shape: squircle;
     `;
 
