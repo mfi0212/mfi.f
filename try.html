@@ -397,7 +397,7 @@ nav.bottom-nav button:active {
     .chat-container {
       display: flex;
       flex-direction: column;
-      height: 100%;
+      height: 100%;max-width: 900px;
     }
 
     .chat-messages {
@@ -410,9 +410,8 @@ nav.bottom-nav button:active {
     }
 
     .msg {
-     padding: 12px 12px 5px 12px;
+    padding: 12px 12px 5px 12px;
     corner-shape: squircle;
-    border-radius: 2.573rem;
     font-size: 15px;
     line-height: 20px;
     position: relative;
@@ -448,6 +447,7 @@ content: "";
     .msg.bot {
       align-self: flex-start;
       width: fit-content;
+          border-radius: 2.573rem 2.573rem 2.573rem 30px;
     }
     .msg.bot:before {
   content: "";
@@ -477,6 +477,7 @@ content: "";
        background: var(--primary);
     align-self: flex-end;
     width: fit-content;
+    border-radius: 2.573rem 2.573rem 30px 2.57rem;
     }
 
     .msg .time {
