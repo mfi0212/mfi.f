@@ -19,8 +19,8 @@
   --primary: blue;
   --primary-dark: rgb(0, 0, 179);
   --bg: #000000;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1c1c1e;
+  --bg-secondary: #161616d6;
+  --bg-tertiary: #ffffff1a;
   --bg-hover: #2a2a2c;
   --text: #f5f5f7;
   --text-secondary: #8e8e93;
@@ -101,16 +101,19 @@ input#password-input {
 
 /* SIDEBAR */
 #sidebar {
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-secondary);
-  border-right: 1px solid rgba(255,255,255,0.06);
-  position: relative;
-  z-index: 20;
-  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+width: 100%;
+    max-width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-secondary);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    z-index: 20;
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    display: flex;align-items: center;
+    justify-content: flex-start;
+
 }
 @media (min-width: 768px) {
   #sidebar {
@@ -120,17 +123,18 @@ input#password-input {
   }
 }
 .sidebar-header {
-  flex-shrink: 0;
-  height: 56px;
-  padding: 0 12px 0 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  position: sticky;
-  top: 0;
-  z-index: 5;
+ flex-shrink: 0;
+    height: 56px;
+    padding: 0 12px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    width: 100%;
 }
 .sidebar-header .title {
   flex: 1;
@@ -158,33 +162,45 @@ input#password-input {
 .sidebar-content {
   flex: 1;
   overflow-y: auto;
-  overflow-x: hidden;
+  overflow-x: hidden;width: 100%;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 8px;
 }
 
 /* SIDEBAR BOTTOM NAV (Telegram style) */
 .sidebar-bottom-nav {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: 6px 4px calc(6px + var(--safe-bottom));
-  background: var(--bg-secondary);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  gap: 2px;
+display: flex;
+    align-items: center;
+    padding: 3px;
+    background: var(--bg-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 2px;
+    position: absolute;
+    width: 90%;
+    bottom: 10px;
+    backdrop-filter: blur(2px);
+    outline: none;
+    max-width: 400px;
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    filter: drop-shadow(0px 0px 6px #0000002b);
+    border-radius: 999px;
 }
 .sidebar-bottom-nav button {
-  flex: 1;
-  background: none; border: none; color: var(--text-secondary);
-  font-size: 10px; font-weight: 500;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; cursor: pointer; padding: 6px 4px; border-radius: 10px;
-  min-height: 48px; max-width: 90px;
+ flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;border-radius: 999px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    min-height: 40px;
 }
 .sidebar-bottom-nav button svg { width: 24px; height: 24px; }
 .sidebar-bottom-nav button.active {
-  color: var(--primary);
+ color: var(--primary);
+    background: var(--bg-tertiary);
 }
 .sidebar-bottom-nav button.active svg { fill: var(--primary); stroke: var(--primary); }
 
@@ -315,12 +331,16 @@ body.mobile-main-open #main-panel {
 .loan-status.due-today { color: var(--warning); }
 
 .special-notice {
-  margin: 8px 12px; padding: 12px 14px;
-  background: var(--bg-tertiary); border-radius: 12px;
-  font-size: 13px; text-align: center; display: none;
-  color: var(--text);
+ margin: 10px;
+    padding: 12px 14px;
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    font-size: 13px;
+    text-align: center;
+    display: none;
+    color: var(--text);
 }
-.custom-content { margin: 8px 12px; display: none; }
+.custom-content { margin: 10px; display: none; }
 .custom-content img {
   width: 100%; border-radius: 12px; display: block; cursor: pointer;
 }
@@ -657,19 +677,15 @@ textarea { min-height: 90px; resize: vertical; }
         <nav class="sidebar-bottom-nav" id="sidebar-nav">
           <button data-view="search" title="Search">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg>
-            Search
           </button>
           <button data-view="borrow" title="Solutions">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm-3 12a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1m3 0a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1m3 0a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
-            Solutions
           </button>
           <button data-view="amounts" class="active" title="Amounts">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5a1 1 0 0 1 -1 1h-8a1 1 0 0 1 0 -2h8a1 1 0 0 1 1 1m-3 4a1 1 0 0 1 -1 1h-5a1 1 0 0 1 0 -2h5a1 1 0 0 1 1 1m3 6a1 1 0 0 1 -1 1h-8a1 1 0 0 1 0 -2h8a1 1 0 0 1 1 1m-3 4a1 1 0 0 1 -1 1h-5a1 1 0 0 1 0 -2h5a1 1 0 0 1 1 1m-11 -16a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2l.001 -4.051l.004 -.051a1.996 1.996 0 0 1 1.995 -1.898zm0 10a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2l.001 -4.051l.004 -.051a1.996 1.996 0 0 1 1.995 -1.898z"></path></svg>
-            Amounts
           </button>
           <button data-view="settings" title="Settings">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l9.5 5.5v11L12 23l-9.5-5.5v-11L12 1zm0 2.311L4.5 7.653v8.694l7.5 4.342 7.5-4.342V7.653L12 3.311zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
-            Settings
           </button>
         </nav>
       </aside>
@@ -923,27 +939,109 @@ function renderServicesSidebar(container) {
 }
 
 function renderSettingsSidebar(container) {
-  const items = [
-    { section: "Appearance", items: [
-      { id: "theme", label: "Theme", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.03,18.75q-1.35,0-2.58-0.51T7.26,16.77T5.79,14.58T5.28,12q0-1.14 0.36-2.2T6.7,7.86Q6.98,7.53 7.41,7.63T8.03,8.16Q8.57,9.5 9.34,10.68t1.8,2.2t2.2,1.8t2.52,1.31q0.44,0.18 0.54,0.62t-0.24,0.71q-0.88,0.7-1.94,1.06t-2.2,0.36Zm5.55-4.48q-0.3-0.1-0.44-0.39t-0.07-0.61q0.35-1.33-0.01-2.66T15.71,8.29q-0.98-0.98-2.3-1.34T10.79,6.91q-0.31,0.07-0.59-0.07T9.8,6.42T9.83,5.85t0.43-0.36q1.73-0.47 3.48-0.02T16.8,7.22q1.29,1.29 1.75,3.04t-0.01,3.47q-0.08,0.32-0.36,0.47t-0.6,0.06Z"/></svg>`, action: "theme" },
-      { id: "color", label: "Main Color", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.98,21.5q-1.94,0-3.67-0.75T5.29,18.71T3.25,15.69T2.5,12q0-1.98 0.77-3.71T5.36,5.27T8.45,3.24T12.22,2.5q1.87,0 3.55,0.64t2.95,1.77T20.75,7.6t0.75,3.38q0,2.6-1.54,4.06T16,16.5H14.19q-0.43,0-0.68,0.28t-0.26,0.66q0,0.46 0.38,0.96T14,19.55q0,0.99-0.55,1.47T11.98,21.5Z"/></svg>`, action: "color", hide: currentUser.customui !== "yes" }
-    ]},
-    { section: "Pages", items: [
-      { id: "home", label: "BS&MFI home page", href: "https://mfi0212.github.io/mfi.f/main", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.5,19V10.15q0-0.43 0.19-0.81T5.22,8.71l5.69-4.29Q11.39,4.06 12,4.06t1.09,0.36l5.69,4.29q0.34,0.25 0.53,0.63t0.19,0.81V19q0,0.61-0.44,1.06T18,20.5H14.81q-0.38,0-0.64-0.26T13.9,19.6V14.71q0-0.38-0.26-0.64T13,13.81H11q-0.38,0-0.64,0.26T10.1,14.71V19.6q0,0.38-0.26,0.64T9.19,20.5H6q-0.61,0-1.06-0.44T4.5,19Z"/></svg>` },
-      { id: "terms", label: "Terms & Conditions", page: "terms", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.68,21.35q-0.15-0.02-0.29-0.07q-3.16-1.13-5.03-3.99T4.5,11.1V6.6q0-0.57 0.33-1.02T5.68,4.91l5.69-2.12Q11.69,2.67 12,2.67t0.63,0.12l5.69,2.12q0.52,0.21 0.85,0.66T19.5,6.6v4.5q0,1.54-0.42,2.97t-1.16,2.76l-2.95-2.95q0.26-0.43 0.39-0.9T15.5,12q0-1.45-1.03-2.47T12,8.5T9.53,9.53T8.5,12t1.03,2.47T12,15.5q0.51,0 0.99-0.14t0.9-0.43l3.15,3.13q-0.93,1.1-2.01,1.91t-2.43,1.3q-0.14,0.05-0.29,0.07T12,21.37t-0.32-0.02Z"/></svg>` },
-      { id: "privacy", label: "Privacy Policy", page: "privacy", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.53,16.4q0.22-0.22 0.22-0.53V11.54q0-0.32-0.22-0.53T12,10.79T11.47,11t-0.22,0.53v4.33q0,0.32 0.22,0.53T12,16.62t0.53-0.22Z"/></svg>` },
-      { id: "new-entry", label: "New Entry Form", page: "new-entry", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.13,10.75H15.87q-0.32,0-0.53-0.22T15.13,10t0.22-0.53t0.53-0.22h2.25V7q0-0.32 0.22-0.53t0.53-0.22t0.53,0.22T19.62,7V9.25h2.25q0.32,0 0.53,0.22T22.62,10t-0.22,0.53t-0.53,0.22H19.62V13q0,0.32-0.22,0.53t-0.53,0.22t-0.53-0.22T18.13,13V10.75Z"/></svg>` },
-      { id: "im-late", label: "I'm Late", page: "im-late", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.31,21.5q-0.76,0-1.28-0.52T3.5,19.69V6.31q0-0.76 0.52-1.28T5.31,4.5H6.69V3.15q0-0.33 0.22-0.55T7.46,2.38T8.01,2.6T8.23,3.15V4.5h7.58V3.13q0-0.32 0.22-0.53t0.53-0.22T17.09,2.6t0.22,0.53V4.5h1.38q0.76,0 1.28,0.52T20.5,6.31v4.71q0,0.32-0.22,0.53t-0.53,0.22t-0.53-0.22T19,11.02V10.31H5v9.38q0,0.12 0.1,0.21T5.31,20h6.12q0.32,0 0.53,0.22t0.22,0.53t-0.22,0.53T11.43,21.5H5.31Z"/></svg>` },
-      { id: "helper", label: "Helper", page: "helper", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.71,17.32q0.3-0.3 0.3-0.72t-0.3-0.72t-0.72-0.3t-0.72,0.3t-0.3,0.72t0.3,0.72t0.72,0.3t0.72-0.3Z"/></svg>` },
-      { id: "turbo", label: "Turbo", href: "https://mfi0212.github.io/mfi.f/starpre", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.58,14.5H6.53q-0.5,0-0.74-0.45t0.06-0.86l6.55-9.45q0.2-0.28 0.52-0.39t0.65,0.02t0.5,0.41t0.12,0.63L13.43,10.5h3.73q0.53,0 0.75,0.48t-0.13,0.89l-7.24,8.68q-0.22,0.26-0.53,0.33T9.4,20.82T8.94,20.4T8.82,19.78L9.58,14.5Z"/></svg>` },
-      { id: "patron", label: "Patron", href: "https://mfi0212.github.io/mfi.f/patron.info", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,21.5q-0.54,0-1.03-0.2T10.1,20.71Q9.34,19.97 8.8,19.74T7.18,19.51q-1.12,0-1.91-0.79T4.49,16.82q0-1.07-0.23-1.61T3.29,13.9Q2.9,13.52 2.7,13.03T2.5,12t0.2-1.03T3.29,10.1Q4.03,9.35 4.26,8.81T4.49,7.18q0-1.12 0.79-1.91T7.18,4.49q1.07,0 1.61-0.23t1.3-0.98q0.39-0.38 0.87-0.58T12,2.5t1.03,0.2T13.9,3.29q0.75,0.74 1.29,0.97t1.62,0.23q1.12,0 1.91,0.79t0.79,1.91q0,1.07 0.23,1.61t0.97,1.3q0.39,0.39 0.59,0.88T21.5,12t-0.2,1.03T20.71,13.9q-0.75,0.75-0.98,1.29t-0.23,1.62q0,1.12-0.79,1.91t-1.91,0.79q-1.07,0-1.61,0.23t-1.3,0.98q-0.39,0.38-0.87,0.58T12,21.5Z"/></svg>` },
-      { id: "bsgifter", label: "BsGifter", href: "https://mfi0212.github.io/mfi.f/bsgifter", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.08,11.51q-0.77,0-1.29-0.52T7.27,9.7V4.69q0-0.75 0.52-1.28T9.08,2.88h6.12v8.62H9.08Z"/></svg>` }
-    ]},
-    { section: "Account", items: [
-      { id: "sversion", label: "Go to S Version", href: "https://mfi0212.github.io/mfi.f/s/web", icon: `<span style="font-weight:700;font-size:18px;width:22px;text-align:center">S</span>` },
-      { id: "logout", label: "Logout", action: "logout", icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.31,20.5q-0.76,0-1.28-0.52T3.5,18.69V5.31q0-0.76 0.52-1.28T5.31,3.5h5.95q0.32,0 0.53,0.22t0.22,0.53T11.79,4.78T11.26,5H5.31Q5.19,5 5.1,5.1T5,5.31V18.69q0,0.12 0.1,0.21T5.31,19h5.95q0.32,0 0.53,0.22t0.22,0.53t-0.22,0.53T11.26,20.5H5.31Z"/></svg>` }
-    ]}
-  ];
+  
+const svgIcon = (path) => `
+  <svg xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 24 24"
+       width="24"
+       height="24"
+       fill="currentColor"
+       aria-hidden="true">
+    <path d="${path}"/>
+  </svg>
+`;
+
+const items = [
+  {
+    section: "Appearance",
+    items: [
+      {
+        id: "theme",
+        label: "Theme",
+        icon: svgIcon("M12.03 18.75q-1.35 0-2.58-.51T7.26 16.77T5.79 14.58T5.28 12q0-1.14.36-2.2T6.7 7.86q.28-.33.71-.23t.62.53q.54 1.34 1.31 2.52t1.8 2.2t2.2 1.8t2.52 1.31q.44.18.54.62t-.24.71q-.88.7-1.94 1.06t-2.2.36Zm5.55-4.48q-.3-.1-.44-.39t-.07-.61q.35-1.33-.01-2.66T15.71 8.29q-.98-.98-2.3-1.34T10.79 6.91q-.31.07-.59-.07T9.8 6.42t.03-.57t.43-.36q1.73-.47 3.48-.02t3.06 1.75q1.29 1.29 1.75 3.04t-.01 3.47q-.08.32-.36.47t-.6.06Z"),
+        action: "theme"
+      },
+      {
+        id: "color",
+        label: "Main Color",
+        icon: svgIcon("M11.98 21.5q-1.94 0-3.67-.75T5.29 18.71T3.25 15.69T2.5 12q0-1.98.77-3.71t2.09-3.02t3.09-2.03t3.77-.74q1.87 0 3.55.64t2.95 1.77T20.75 7.6t.75 3.38q0 2.6-1.54 4.06T16 16.5h-1.81q-.43 0-.68.28t-.26.66q0 .46.38.96T14 19.55q0 .99-.55 1.47t-1.47.48Zm-4.59-9.11q.36-.36.36-.89t-.36-.89T6.5 10.25t-.89.36T5.25 11.5t.36.89t.89.36t.89-.36Zm3-4q.36-.36.36-.89t-.36-.89T9.5 6.25t-.89.36T8.25 7.5t.36.89t.89.36t.89-.36Zm5 0q.36-.36.36-.89t-.36-.89T14.5 6.25t-.89.36t-.36.89t.36.89t.89.36t.89-.36Zm3 4q.36-.36.36-.89t-.36-.89t-.89-.36t-.89.36t-.36.89t.36.89t.89.36t.89-.36Z"),
+        action: "color",
+        hide: currentUser.customui !== "yes"
+      }
+    ]
+  },
+  {
+    section: "Pages",
+    items: [
+      {
+        id: "home",
+        label: "BS&MFI home page",
+        href: "https://mfi0212.github.io/mfi.f/main",
+        icon: svgIcon("M4.5 19v-8.85q0-.43.19-.81t.53-.63l5.69-4.29Q11.39 4.06 12 4.06t1.09.36l5.69 4.29q.34.25.53.63t.19.81V19q0 .61-.44 1.06T18 20.5h-3.19q-.38 0-.64-.26t-.27-.64v-4.89q0-.38-.26-.64t-.64-.26h-2q-.38 0-.64.26t-.26.64v4.89q0 .38-.26.64t-.65.26H6q-.61 0-1.06-.44T4.5 19Z")
+      },
+      {
+        id: "terms",
+        label: "Terms & Conditions",
+        page: "terms",
+        icon: svgIcon("M11.68 21.35q-.15-.02-.29-.07-3.16-1.13-5.03-3.99T4.5 11.1V6.6q0-.57.33-1.02t.85-.67l5.69-2.12Q11.69 2.67 12 2.67t.63.12l5.69 2.12q.52.21.85.66t.33 1.03v4.5q0 1.54-.42 2.97t-1.16 2.76l-2.95-2.95q.26-.43.39-.9T15.5 12q0-1.45-1.03-2.47T12 8.5T9.53 9.53T8.5 12t1.03 2.47T12 15.5q.51 0 .99-.14t.9-.43l3.15 3.13q-.93 1.1-2.01 1.91t-2.43 1.3q-.14.05-.29.07T12 21.37t-.32-.02Z")
+      },
+      {
+        id: "privacy",
+        label: "Privacy Policy",
+        page: "privacy",
+        icon: svgIcon("M12 2.67q.31 0 .63.12l5.69 2.12q.52.21.85.66t.33 1.03v4.5q0 3.32-1.87 6.18t-5.03 3.99q-.29.1-.6 0-3.16-1.13-5.03-3.99T5.1 11.1V6.6q0-.57.33-1.02t.85-.67l5.69-2.12Zm0 7.12q-.32 0-.53.22t-.22.53v4.33q0 .32.22.53t.53.22t.53-.22t.22-.53v-4.33q0-.32-.22-.53T12 9.79Zm0-2.41q-.34 0-.57.23t-.24.57t.24.57t.57.24t.57-.24t.24-.57t-.24-.57T12 7.38Z")
+      },
+      {
+        id: "new-entry",
+        label: "New Entry Form",
+        page: "new-entry",
+        icon: svgIcon("M18.13 10.75H15.87q-.32 0-.53-.22T15.13 10t.22-.53t.53-.22h2.25V7q0-.32.22-.53t.53-.22t.53.22T19.62 7v2.25h2.25q.32 0 .53.22t.22.53t-.22.53t-.53.22h-2.25V13q0 .32-.22.53t-.53.22t-.53-.22t-.22-.53v-2.25ZM6.53 10.67Q5.5 9.64 5.5 8.19t1.03-2.47T9 4.69t2.47 1.03t1.03 2.47t-1.03 2.47T9 11.69t-2.47-1.02ZM1.5 17.79v-.7q0-.73.4-1.36t1.07-.96q1.48-.73 2.99-1.09T9 13.31t3.04.36t2.99 1.09q.67.34 1.07.96t.4 1.36v.7q0 .63-.44 1.08t-1.08.44H3.02q-.63 0-1.08-.44t-.44-1.07Z")
+      },
+      {
+        id: "im-late",
+        label: "I'm Late",
+        page: "im-late",
+        icon: svgIcon("M5.31 21.5q-.76 0-1.28-.52t-.53-1.29V6.31q0-.76.52-1.28t1.29-.53h1.38V3.15q0-.33.22-.55t.55-.22t.55.22t.22.55V4.5h7.58V3.13q0-.32.22-.53t.53-.22t.53.22t.22.53V4.5h1.38q.76 0 1.28.52t.53 1.29v4.71q0 .32-.22.53t-.53.22t-.53-.22T19 11.02v-.71H5v9.38q0 .12.1.21t.21.1h6.12q.32 0 .53.22t.22.53t-.22.53t-.53.22H5.31Zm9.7-.31Q13.69 19.87 13.69 18t1.31-3.19t3.19-1.31t3.19 1.31T22.19 18t-1.31 3.19t-3.19 1.31t-3.19-1.31Zm3.63-3.37V15.5q0-.18-.13-.31t-.31-.13t-.31.13t-.13.31v2.3q0 .18.07.34t.21.3l1.52 1.52q.13.13.31.14t.32-.14t.14-.31t-.14-.31l-1.53-1.53Z")
+      },
+      {
+        id: "helper",
+        label: "Helper",
+        page: "helper",
+        icon: svgIcon("M12 21.5q-1.97 0-3.71-.75t-3.01-2.03t-2.03-3.01T2.5 12t.75-3.7t2.03-3.02t3.01-2.03T12 2.5t3.7.75t3.02 2.03t2.03 3.02T21.5 12t-.75 3.7t-2.03 3.02t-3.02 2.03T12 21.5Zm.71-4.18q.3-.3.3-.72t-.3-.72t-.72-.3t-.72.3t-.3.72t.3.72t.72.3t.72-.3Zm-.63-9.6q.69 0 1.2.44t.51 1.09q0 .55-.32.98t-.74.81q-.54.48-.96 1.06t-.44 1.29q-.01.27.19.46t.47.18q.29 0 .49-.19t.26-.47q.1-.52.43-.92t.71-.77q.55-.53.95-1.16t.41-1.4q0-1.19-.94-1.95T12.1 6.4q-.89 0-1.68.4t-1.23 1.15q-.14.23-.09.49t.26.39q.28.15.57.09t.49-.33q.3-.39.74-.63t.93-.24Z")
+      },
+      {
+        id: "turbo",
+        label: "Turbo",
+        href: "https://mfi0212.github.io/mfi.f/starpre",
+        icon: svgIcon("M9.58 14.5H6.53q-.5 0-.74-.45t.06-.86l6.55-9.45q.2-.28.52-.39t.65.02t.5.41t.12.63l-.76 6.09h3.73q.53 0 .75.48t-.13.89l-7.24 8.68q-.22.26-.53.33t-.53-.06t-.46-.42t-.12-.62l.76-5.28Z")
+      },
+      {
+        id: "patron",
+        label: "Patron",
+        href: "https://mfi0212.github.io/mfi.f/patron.info",
+        icon: svgIcon("M12,21.5q-0.54,0-1.03-0.2T10.1,20.71Q9.34,19.97 8.8,19.74T7.18,19.51q-1.12,0-1.91-0.79T4.49,16.82q0-1.07-0.23-1.61T3.29,13.9Q2.9,13.52 2.7,13.03T2.5,12t0.2-1.03T3.29,10.1Q4.03,9.35 4.26,8.81T4.49,7.18q0-1.12 0.79-1.91T7.18,4.49q1.07,0 1.61-0.23t1.3-0.98q0.39-0.38 0.87-0.58T12,2.5t1.03,0.2T13.9,3.29q0.75,0.74 1.29,0.97t1.62,0.23q1.12,0 1.91,0.79t0.79,1.91q0,1.07 0.23,1.61t0.97,1.3q0.39,0.39 0.59,0.88T21.5,12t-0.2,1.03T20.71,13.9q-0.75,0.75-0.98,1.29t-0.23,1.62q0,1.12-0.79,1.91t-1.91,0.79q-1.07,0-1.61,0.23t-1.3,0.98q-0.39,0.38-0.87,0.58T12,21.5Zm2.43-5.84q0.52,0 0.87-0.36t0.36-0.87t-0.36-0.88t-0.87-0.36t-0.88,0.36t-0.36,0.88t0.36,0.87t0.88,0.36ZM9,15.01q0.22,0.22 0.52,0.22t0.52-0.22L15,10.07q0.23-0.22 0.23-0.53T15,9T14.47,8.77T13.93,9L8.99,13.97q-0.22,0.22-0.22,0.52T9,15.01Zm1.45-4.56q0.36-0.36 0.36-0.88T10.45,8.69T9.57,8.34T8.69,8.69T8.34,9.57t0.36,0.88t0.87,0.36t0.88-0.36Z")
+      },
+      {
+        id: "bsgifter",
+        label: "BsGifter",
+        href: "https://mfi0212.github.io/mfi.f/bsgifter",
+        icon: svgIcon("M9.08 11.51q-.77 0-1.29-.52T7.27 9.7V4.69q0-.75.52-1.28t1.29-.53h6.12v8.62H9.08Zm7.62 0V2.88h3q.75 0 1.28.53t.52 1.28V9.7q0 .77-.52 1.29t-1.28.52h-3ZM7.89 20.51v-7.5h7.4q.31 0 .53.17t.31.42t.04.51t-.28.46l-1.44 1.22h-2.35q-.26 0-.43.18t-.17.43q0 .26.17.43t.42.17h3.3q.32 0 .62-.1t.55-.31l2.58-2.17q.49-.38 1.05-.51t1.12-.03t1.07.39t.87.79l-5.43 4.55q-.53.44-1.16.67t-1.31.23H7.89ZM3.4 21.5q-.38 0-.64-.26T2.5 20.6v-6.7q0-.38.26-.64t.64-.26h2.98v7.6q0 .38-.26.64t-.64.26H3.4Z")
+      }
+    ]
+  },
+  {
+    section: "Account",
+    items: [
+      {
+        id: "logout",
+        label: "Logout",
+        action: "logout",
+        icon: svgIcon("M5.31 20.5q-.76 0-1.28-.52T3.5 18.69V5.31q0-.76.52-1.28t1.29-.53h5.95q.32 0 .53.22t.22.53t-.22.53t-.53.22H5.31q-.12 0-.21.1t-.1.21v13.38q0 .12.1.21t.21.1h5.95q.32 0 .53.22t.22.53t-.22.53t-.53.22H5.31Zm12.31-7.75H9.85q-.32 0-.53-.22T9.1 12t.22-.53t.53-.22h7.77l-1.93-1.92q-.21-.21-.21-.51t.21-.53t.53-.24t.54.22l3.09 3.09q.27.27.27.63t-.27.63l-3.09 3.09q-.22.22-.53.22t-.54-.24q-.22-.23-.21-.53t.22-.52l1.91-1.91Z")
+      }
+    ]
+  }
+];
+
 
   let html = `<div class="settings-list-sidebar">`;
   items.forEach(sec => {
