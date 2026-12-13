@@ -787,6 +787,57 @@ span.menu-option-icon svg {
     flex-direction: column-reverse;
     justify-content: center;
     align-items: center;}
+    /* ========== HEADER HEADING - DIFFERENT STYLES PER SECTION ========== */
+
+/* Common base for header-heading */
+#app-header .header-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  align-items: center;
+}
+
+#app-header[data-view="amounts"] .header-heading,#app-header[data-view="borrow"] .header-heading,
+#app-header[data-view="settings"] .header-heading{
+    flex-direction: column;
+    left: 50%;
+    position: relative;
+    transform: translate(-50%, 0);
+}
+
+#app-header[data-view="amounts"] .header-heading .subtitle,#app-header[data-view="borrow"] .header-heading .subtitle,
+#app-header[data-view="settings"] .header-heading .subtitle {
+    font-size: 12px;
+    width: fit-content;
+    height: fit-content;
+    border-radius: unset;
+    background: transparent;
+    font-weight: 300;
+}
+#main[data-view="amounts"] .view, #main[data-view="borrow"] .view, #main[data-view="settings"] .view{
+ padding-top: 0;
+}
+
+#app-header[data-view="amounts"] .header-heading .title {
+}
+
+#app-header[data-view="borrow"] .header-heading .title {
+}
+
+#app-header[data-view="settings"] .header-heading .title {
+}
+
+/* #app-header[data-view="chat"] .header-heading {
+}
+
+#app-header[data-view="chat"] .header-heading .title {
+}
+
+#app-header[data-view="chat"] .header-heading .subtitle {
+
+} */
     .header-more {
       width: 45px;
 height: 45px;
@@ -882,7 +933,7 @@ color-mix(in srgb, var(--primary) 18%, transparent);
     .fee-result-row.total { border-top:1px solid var(--border); margin-top:6px; padding-top:13px; font-weight:700; font-size:16px; }
     .fee-rate-note { color:var(--text-secondary); font-size:12px; margin-top:8px; line-height:1.5; }
     .chat-solution-ad-wrap {
-   padding: 5px 10px 0 10px;
+   padding: 10px 10px 0 10px;
     position: sticky;
     top: 100px;
     z-index: 1000;
@@ -1098,7 +1149,9 @@ width: 100%;
     width: 100%;
     background: linear-gradient( 180deg, var(--bg), transparent);
     left: 0;
-    top: 0;
+    top: 0;display: flex;
+    justify-content: center;
+    align-items: flex-start;
     text-align: center;
     padding: 15px 10px;
     border: none;
@@ -1133,7 +1186,7 @@ height: 45px;
     }
     .header-menu {
 position: absolute;
-    z-index: 50;
+    z-index: 50000;
     display: none;
     right: 7px;
     border-radius: 28px;
@@ -1592,8 +1645,8 @@ position: absolute;
         <div class="subtitle" id="header-sub"></div>
       </div>
       <button class="header-more" id="header-more" aria-label="More options" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,14q-0.82,0-1.41-0.59T4,12t0.59-1.41T6,10q0.83,0 1.41,0.59Q8,11.18 8,12T7.41,13.41T6,14Zm6,0q-0.82,0-1.41-0.59T10,12t0.59-1.41T12,10t1.41,0.59Q14,11.18 14,12t-0.59,1.41T12,14Zm6,0q-0.82,0-1.41-0.59T16,12t0.59-1.41T18,10t1.41,0.59Q20,11.18 20,12t-0.59,1.41T18,14Z"/></svg></button>
-      <div class="header-menu" id="header-menu" role="menu" aria-label="Section options"></div>
     </header>
+    <div class="header-menu" id="header-menu" role="menu" aria-label="Section options"></div>
 
     <main id="main">
       <!-- AMOUNTS VIEW -->
@@ -2300,7 +2353,7 @@ button#chat-menu-btn {
     margin-top: 5px;
     padding: 10px;
     border: none;
-    border-radius: 10px 10px 15px 15px;
+    border-radius: 8px 8px 15px 15px;
     background: red;
     color: white;
     cursor: pointer;
@@ -3633,8 +3686,7 @@ function configureBottomNav() {
 
 function switchView(view, updateNav = true) {
   if (view === "search") {
-    window.location.href =
-      "https://mfi0212.github.io/mfi.f/bsmfi_search";
+    window.location.href = "https://mfi0212.github.io/mfi.f/bsmfi_search";
     return;
   }
 
@@ -3647,6 +3699,9 @@ function switchView(view, updateNav = true) {
   }
 
   currentView = view;
+
+  // Set different header style based on current section
+  document.getElementById("app-header").dataset.view = view;
 
   configureHeaderMenu();
   closeHeaderMenu();
@@ -3679,11 +3734,6 @@ function switchView(view, updateNav = true) {
     configureBottomNav();
   }
 }
-
-
-/* =====================================================
-   LOAN LIST
-===================================================== */
 
 function renderLoanList() {
   const list = document.getElementById("loan-list");
