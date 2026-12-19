@@ -1140,16 +1140,7 @@ color-mix(in srgb, var(--primary) 18%, transparent);
       -webkit-overflow-scrolling: touch;
     }
     .toast { bottom: calc(var(--nav-height) + 80px + env(safe-area-inset-bottom, 0px)); }
-    body.light {
-      --bg: #ffffff;
-    --bg-secondary: #ffffffb5;
-    --bg-tertiary: #e9e9ed;
-    --text: #171719;
-    --text-secondary: #6e6e73;
-    --bubble-bot: #e9e9ed;
-    --bubble-user: blue;
-    --border: #d2d2d7;
-    }
+
  
    
     :root {
@@ -1217,8 +1208,7 @@ position: absolute;
     font-size: 15px;
     cursor: pointer;
     white-space: nowrap;
-    filter: drop-shadow(0px 0px 6px #0000002b);
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(10px);
     background: var(--bg-secondary);
     box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     width: 55%;
@@ -2090,11 +2080,9 @@ position: absolute;
     overflow-y: auto;
     border-radius: 30px;
     z-index: 100;
-    filter: drop-shadow(0px 0px 6px #0000002b);
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(10px);
     background: var(--bg-secondary);
     box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
-    border: solid 0.2px #0000000d;
     scrollbar-width: none;
     width: 90%;
     max-width: 570px;
