@@ -514,15 +514,20 @@ content: "";
     background: var(--primary);
     border: none;
     color: white;
-    padding: 12px 20px;
-    border-radius: 30px;
-    font-size: 15px;
+    border-radius: 999px;
+    font-size: 17px;
     cursor: pointer;
     white-space: nowrap;
     box-shadow: inset -0.8px 0 0 #0000002b, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000002b, inset 0 -0.8px 0 #ffffff1f;
     backdrop-filter: blur(2px);
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 20px;
+    transition: all 0.2s ease-in-out;
     }
-
+    #service-amount-input:active{
+    transform: scale(0.95);
+}
     .option-btn:active,
     .option-btn.active {
       background: var(--primary);
@@ -998,7 +1003,7 @@ color-mix(in srgb, var(--primary) 18%, transparent);
 }
     .chat-share-row {z-index: 1;
     text-align: center;
-    padding: 0 5px;
+    padding: 0 2px;
     display: flex;
     justify-content: center;
     align-items: center;}
@@ -2292,13 +2297,12 @@ button#chat-menu-btn {
 
     .chat-action-list button,
     .chat-confirm-buttons button {
-     padding: 9px 14px;
-    border: 1px solid var(--border, rgba(128, 128, 128, .2));
+        padding: 9px 14px;
     border-radius: 999px;
-    background: var(--card, transparent);
     color: inherit;
     cursor: pointer;
     font: inherit;
+    border: none;
     }
 
     .chat-confirm-buttons {
@@ -2374,7 +2378,7 @@ button#chat-menu-btn {
     }
 
     #service-amount-input {
-            width: 100%;
+           width: 100%;
     min-height: 42px;
     margin: 10px 0;
     padding: 11px 20px;
@@ -2382,6 +2386,7 @@ button#chat-menu-btn {
     font: inherit;
     font-size: 17px;
     background: #82828233;
+    text-align: center;
     }
 
     #chat-wallpaper-color {
