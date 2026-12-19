@@ -426,6 +426,7 @@ nav.bottom-nav button:active {
     overflow-y: auto;
     padding: 15px;
     display: flex;
+    gap: 10px;
     flex-direction: column;
     }
 
@@ -510,17 +511,15 @@ content: "";
     }
 
     .option-btn {
-     background: var(--primary);
+    background: var(--primary);
     border: none;
-    color: var(--text);
-    padding: 10px 15px;
-    border-radius: 99px;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
     font-size: 15px;
     cursor: pointer;
     white-space: nowrap;
-     box-shadow: inset -0.8px 0 0 #0000001a, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001a, inset 0 -0.8px 0 #ffffff1f;backdrop-filter: blur(3px);
-    
-    backdrop-filter: blur(2px);
+    box-shadow: inset -0.8px 0 0 #0000002b, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000002b, inset 0 -0.8px 0 #ffffff1f;
     backdrop-filter: blur(2px);
     }
 
@@ -1211,7 +1210,7 @@ position: absolute;
    
     .header-menu.open { display: block; }
     .header-menu button {
-    display: block;
+       display: block;
     width: 100%;
     text-align: left;
     border: 0;
@@ -1219,9 +1218,8 @@ position: absolute;
     color: var(--text);
     font-size: 16px;
     cursor: pointer;
-    min-height: 44px;
     border-radius: 999px;
-    padding: 10px 15px;
+    padding: 7px 10px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -2320,7 +2318,7 @@ button#chat-menu-btn {
     }
 
     .chat-confirm-buttons .chat-no {
-      background: transparent;
+      background: #82828233;
     }
 
     .service-progress-track {
@@ -2376,15 +2374,14 @@ button#chat-menu-btn {
     }
 
     #service-amount-input {
-      width: 100%;
-      min-height: 42px;
-      margin: 10px 0;
-      padding: 10px;
-      border: 1px solid var(--border, rgba(128,128,128,.3));
-      border-radius: 10px;
-      background: var(--input-bg, transparent);
-      color: var(--text, inherit);
-      font: inherit;
+            width: 100%;
+    min-height: 42px;
+    margin: 10px 0;
+    padding: 11px 20px;
+    border-radius: 38px;
+    font: inherit;
+    font-size: 17px;
+    background: #82828233;
     }
 
     #chat-wallpaper-color {
