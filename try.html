@@ -723,8 +723,11 @@ span.menu-option-icon svg {
     corner-shape: squircle;
     border-radius: 2.573rem;
     max-width: 880px;
-    }
-
+      transition: all 0.2s ease-in-out;
+}
+   .custom-content img:active {
+    transform: scale(0.90);
+}
     /* Form styles */
     .form-group {
       margin-bottom: 16px;
@@ -2065,9 +2068,9 @@ display: flex;
     }
 
     .chat-service-menu {
-    position: absolute;
+position: absolute;
     bottom: calc(100% - 0px);
-    max-height: min(25vh, 300px);
+    max-height: min(27vh, 400px);
     overflow-y: auto;
     corner-shape: squircle;
     border-radius: 3.573rem;
@@ -2080,7 +2083,7 @@ display: flex;
     border: solid 0.2px #0000000d;
     scrollbar-width: none;
     width: 90%;
-    max-width: 570px;
+    max-width: 500px;
     padding: 5px 10px;
     }
 
@@ -2388,7 +2391,11 @@ width: 100%;
     corner-shape: squircle;
     border-radius: 2.573rem;
     text-align: center;
-    }
+     transition: all 0.1s ease-in-out;
+}
+    #service-amount-input:active {
+    transform: scale(0.90);
+}
 
     #chat-wallpaper-color {
       max-width: 100%;
