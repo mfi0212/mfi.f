@@ -1,273 +1,442 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BS&MFI Services | ProgramX</title> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> <link rel="icon" type="image/x-icon" href="https://mfi0212.github.io/MFI/quantam/onlyvipsitelogo.png"> <style> * { margin: 0; padding: 0; box-sizing: border-box; scrollbar-width: thin; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; } body { min-height: 100vh; display: flex; justify-content: center; background: #000; color: #e0e0e0; user-select: none; } .card { width: 100%; max-width: 550px; } .header { color: #f0f0f0; text-align: center; display: flex; justify-content: space-between; width: 100%; align-items: center; position: sticky; top: 0; padding: 15px 10px; background: linear-gradient(180deg, black, transparent); z-index: 10; } .header h1 { font-size: 18px; font-weight: 500; } .go-back { border-radius: 50%; width: 45px; height: 45px; background: #a3a3a345; box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f; border: solid 0.2px #0000000d; backdrop-filter:blur(2px); display: flex; justify-content: center; align-items: center; cursor: pointer; } .content { padding: 10px; } .content p { font-size: 13px; padding: 10px 15px; } .dates { background: #ffffff17; border-radius: 25px; padding: 10px 15px; margin-bottom: 22px; font-size: 15px; line-height: 35px; } .dates strong { color: #c0c0c0; } label { display: block; font-weight: 500; color: #ccc; font-size: 0.95rem; } .paswordverify { background: #ffffff17; border-radius: 45px; padding: 10px 10px 10px 20px; margin-bottom: 22px; font-size: 0.93rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; } input[type="password"] { padding: 10px; border: none; border-radius: 999px; font-size: 16px; background: #ffffff1f; color: #eee; width: 60%; min-width: 0; } input[type="password"]:focus { outline: 1px solid #888; } input::placeholder { color: #777; } .btn { width: 100%; padding: 11px; border-radius: 999px; font-size: 16px; font-weight: 500; cursor: pointer; transition: 0.2s; background: #a3a3a345; box-shadow: inset 0 0.8px 0 #ffffff1f; border: 1px solid #ffffff0d; backdrop-filter: blur(2px); color: white; } .btn:active { transform: scale(0.98); } .btn:disabled { opacity: 0.4; cursor: not-allowed; } .btn-success { background: #005200; margin-top: 12px; } .btn-issue { background: #a10000; margin-top: 10px; } .btn-primary { background: #005fffbf; } .result { margin-top: 18px; padding: 12px 15px; border-radius: 20px; text-align: left; font-weight: 500; display: none; line-height: 1.6; font-size: 14px; } .success { background: #002f00; color: #55d655; border: 1px solid #175617; } .error { color: #ff5252; text-align: center; margin: 5px; } .info { background: #3b372d; color: #d5c8a8; border: 1px solid #5c543d; } .ended { background: #2a2a2a; color: #999; border: 1px solid #444; } /* COUNTDOWN */ .timer-card { background: #ffffff17; border-radius: 25px; padding: 17px; margin-bottom: 22px; } .timer-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 17px; } .timer-heading h3 { font-size: 14px; font-weight: 500; } .timer-status { font-size: 11px; color: #55d875; background: #16432355; padding: 5px 10px; border-radius: 30px; } .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; } .timer-unit { background: #ffffff12; border-radius: 14px; padding: 13px 3px; } .timer-unit strong { display: block; font-size: 25px; font-weight: 600; font-variant-numeric: tabular-nums; } .timer-unit span { display: block; font-size: 10px; color: #888; margin-top: 5px; text-transform: uppercase; } .progress-info { display: flex; justify-content: space-between; font-size: 11px; color: #999; margin-top: 20px; margin-bottom: 9px; } .progress-track { height: 7px; width: 100%; background: #ffffff1a; border-radius: 30px; overflow: hidden; } .progress-fill { width: 0%; height: 100%; border-radius: 30px; background: linear-gradient(90deg, #0000ff, #ffffff); transition: width 0.8s ease; } .timer-ended { color: #ff6262; background: #45171755; } .offer-box { margin-top: 18px; text-align: center; display: none; } .offer-box img { max-width: 100%; border-radius: 15px; } .eligible-note { font-size: 0.88rem; color: #aaa; margin: 12px 0 6px; font-style: italic; } .issue-box { display: none; margin-top: 16px; padding: 14px; background: #2a2a2a; border-radius: 12px; border: 1px solid #555; text-align: left; font-size: 0.9rem; color: #ccc; } .issue-box textarea { width: 100%; height: 80px; margin-top: 8px; padding: 10px; border-radius: 6px; border: 1px solid #555; background: #ffffff17; color: #eee; resize: vertical; } .issue-box button { margin-top: 10px; padding: 8px 18px; } .footer { text-align: center; font-size: 12px; padding: 15px 0; opacity: 70%; } @media(max-width:350px) { .timer-unit strong { font-size: 20px; } } </style> </head> <body> <div class="card"> <div class="header"> <button class="go-back" onclick="goBack()"> <svg viewBox="0 0 24 24" height="24" width="24" fill="white"> <path d="M9.18 12l7.53 7.53q.3.3.29.7t-.31.7T16 21.23l-.7-.3-7.67-7.65q-.27-.27-.4-.61T7.09 12t.13-.67.4-.61l7.67-7.67q.3-.3.71-.29t.71.31.3.7-.3.7L9.18 12z"/> </svg> </button> <h1>ProgramX</h1> <button class="go-back" onclick="showIssueForm()"> <svg viewBox="0 0 24 24" height="24" width="24" fill="white"> <path d="M12 16.71q.34 0 .58-.23t.23-.57-.23-.57T12 15.1t-.58.23-.23.57.23.57.23.57zM12.53 13.01q.22-.22.22-.53V7.94q0-.32-.22-.53T12 7.19t-.53.22-.22.53v4.54q0 .32.22.53t.53.22.53-.22zM9.21 20.5q-.37 0-.7-.14t-.58-.39l-3.9-3.9q-.25-.25-.39-.58t-.14-.7V9.21q0-.37.14-.7t.39-.58l3.9-3.9q.25-.25.58-.39t.7-.14h5.58q.37 0 .7.14t.58.39l3.91 3.91q.25.25.39.58t.14.7v5.58q0 .37-.14.7t-.39.58l-3.91 3.91q-.25.25-.58.39t-.7.14H9.21z"/> </svg> </button> </div> <div class="content"> <p>OFFER START AND ENDS</p> <div class="dates"> <div><strong>Starts:</strong> <span id="startDateDisplay"></span></div> <div><strong>Ends:</strong> <span id="endDateDisplay"></span></div> </div> <!-- LIVE COUNTDOWN --> <div class="timer-card" id="timerCard"> <div class="timer-heading"> <h3>Offer countdown</h3> <span class="timer-status" id="timerStatus">LIVE</span> </div> <div class="timer-grid" id="timerGrid"> <div class="timer-unit"> <strong id="days">00</strong> <span>Days</span> </div> <div class="timer-unit"> <strong id="hours">00</strong> <span>Hours</span> </div> <div class="timer-unit"> <strong id="minutes">00</strong> <span>Minutes</span> </div> <div class="timer-unit"> <strong id="seconds">00</strong> <span>Seconds</span> </div> </div> <div class="progress-info"> <span id="progressLabel">Offer progress</span> <span id="progressPercent">0%</span> </div> <div class="progress-track"> <div class="progress-fill" id="progressFill"></div> </div> </div> <div class="paswordverify"> <label for="password">Password</label> <input type="password" id="password" placeholder="Enter here..." autocomplete="off"> </div> <button class="btn btn-primary" id="verifyBtn" onclick="checkEligibility()"> Verify eligibility </button> <div id="result" class="result"></div> <div id="offerBox" class="offer-box"> <img src="offer.png" alt="Special Offer"> <p class="eligible-note"> This offer is strictly for eligible members only. </p> <button class="btn btn-success" onclick="applyOffer()"> Apply Now </button> <button class="btn btn-issue" onclick="showIssueForm()"> Can't Apply? Report Issue </button> <div id="issueBox" class="issue-box"> <strong>Facing problem while applying?</strong> <p style="margin-top:6px;font-size:0.85rem;color:#aaa;"> Describe the issue you are facing. Our support team will help you. </p> <textarea id="issueText" placeholder="Describe your issue here..."></textarea> <button class="btn btn-primary" onclick="submitIssue()"> Submit Issue </button> </div> </div> </div> <div class="footer"> © BS&MFI Services, All Rights Reserved. </div> </div>
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"> <meta name="theme-color" content="#08090c"> <title>ProgramX</title> <style> * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } :root { --bg: #08090c; --surface: #111318; --glass: rgba(30,33,40,.76); --text: #f5f6f8; --muted: #858b98; --blue: #3984ff; --border: rgba(255,255,255,.10); --green: #36c98b; --red: #ff5b65; } * { -webkit-tap-highlight-color: transparent; } body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; min-height: 100vh; } button, input { font: inherit; } button { cursor: pointer; } /* HEADER */ header { position: sticky; top: 0; z-index: 10; height: 62px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(12,14,18,.82); border-bottom: 1px solid var(--border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } .logo { font-size: 21px; font-weight: 750; letter-spacing: -1px; } .logo span { color: var(--blue); } .header-label { color: var(--muted); font-size: 12px; } /* MAIN */ main { width: min(570px, 91%); margin: 48px auto; } .heading { margin-bottom: 25px; } .heading h1 { font-size: 31px; letter-spacing: -1.2px; font-weight: 750; margin-bottom: 8px; } .heading p { font-size: 14px; line-height: 1.6; color: var(--muted); } /* LOGIN */ .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; } .login-card h2 { font-size: 17px; margin-bottom: 7px; } .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 19px; line-height: 1.5; } input { width: 100%; height: 49px; background: #090a0e; border: 1px solid var(--border); border-radius: 12px; padding: 0 14px; color: white; outline: none; font-size: 15px; } input:focus { border-color: var(--blue); } input::placeholder { color: #737985; } .primary-btn, .apply { height: 46px; background: var(--blue); color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: 650; } .primary-btn { width: 100%; margin-top: 12px; } .primary-btn:active, .apply:not(:disabled):active { opacity: .8; } .error { color: var(--red); font-size: 12px; margin-top: 12px; } /* ACCOUNT */ #dashboard { display: none; } .account-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; } .account-info small { color: var(--muted); font-size: 10px; letter-spacing: 1px; } .account-info h2 { font-size: 23px; letter-spacing: -.6px; margin-top: 5px; } .logout { color: #dce5f5; background: rgba(255,255,255,.055); border: 1px solid var(--border); border-radius: 30px; padding: 9px 15px; font-size: 12px; } /* OFFERS */ .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; } .section-title h3 { font-size: 18px; } .count { color: var(--muted); font-size: 12px; } .offer-list { display: grid; gap: 17px; } .offer { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 17px; } .offer img { width: 100%; } .offer-content { padding: 17px; } .offer-content h3 { font-size: 17px; margin-bottom: 7px; letter-spacing: -.3px; } .offer-content p { font-size: 13px; line-height: 1.55; color: var(--muted); } /* EXPIRY */ .expiry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 13px; margin-top: 16px; border: 1px solid var(--border); border-radius: 11px; background: rgba(255,255,255,.025); } .expiry-label { color: var(--muted); font-size: 10px; margin-bottom: 6px; } .countdown { color: #76aaff; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; } .expiry-date { font-size: 10px; color: var(--muted); text-align: right; line-height: 1.5; } .status { display: inline-block; font-size: 10px; font-weight: 650; color: var(--green); margin-top: 12px; } .status.expired { color: var(--red); } /* CODE */ .code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; margin-top: 12px; background: #090b10; border: 1px solid var(--border); border-radius: 11px; } .code-row small { display: block; font-size: 9px; color: var(--muted); letter-spacing: .8px; margin-bottom: 6px; } .code { font-size: 13px; font-weight: 750; letter-spacing: .7px; overflow-wrap: anywhere; } .copy { background: transparent; color: #3984ff; font-size: 14px; padding: 0; border: none; text-decoration: underline; } /* APPLY */ .apply { width: 100%; margin-top: 12px; } .apply:disabled { background: #292d35; color: #818792; cursor: not-allowed; } /* EMPTY */ .empty { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 30px 15px; text-align: center; font-size: 13px; color: var(--muted); } footer { text-align: center; padding: 20px; color: #666d79; font-size: 11px; } @media(max-width:500px) { main { margin: 36px auto; } } @media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition: none !important; } } </style> </head> <body> <header> <div class="logo">Program<span>X</span></div> <div class="header-label">BS&MFI</div> </header> <main> <!-- LOGIN --> <section id="login"> <div class="heading"> <h1>Your offers.</h1> <p>Enter your account password to view and apply for available offers.</p> </div> <div class="login-card"> <h2>Account Login</h2> <p>Use your assigned ProgramX password.</p> <form id="loginForm"> <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required > <button class="primary-btn" type="submit"> Continue </button> </form> <div class="error" id="error"></div> </div> </section> <!-- DASHBOARD --> <section id="dashboard"> <div class="account-bar"> <div class="account-info"> <small>ACCOUNT</small> <h2 id="accountName">Account</h2> </div> <button class="logout" onclick="logout()"> Log out </button> </div> <div class="section-title"> <h3>Your Offers</h3> <span class="count" id="offerCount"></span> </div> <div class="offer-list" id="offerList"></div> </section> </main> <footer>© ProgramX · Powered by BS&MFI</footer>
 <script>
-const CORRECT_PASSWORD = "eLy$S";
-
-const OFFER_START = new Date("2026-12-23T07:00:00+05:30");
-const OFFER_END   = new Date("2026-12-23T08:00:00+05:30");
-
-const APPLY_URL = "https://forms.gle/NGHx7TJLW8m5KPQd6";
-const ISSUE_URL = "https://forms.gle/nbLS2uJXTB5dDbkp6";
-
-let offerVerified = false;
-
-function formatDate(date) {
-    return date.toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-}
-
-document.getElementById("startDateDisplay").textContent =
-    formatDate(OFFER_START);
-
-document.getElementById("endDateDisplay").textContent =
-    formatDate(OFFER_END);
-
-
-// LIVE TIMER AND PROGRESS BAR
-
-function updateTimer() {
-
-    const now = new Date();
-
-    const totalDuration = OFFER_END - OFFER_START;
-    const elapsed = now - OFFER_START;
-
-    let progress = totalDuration > 0
-        ? (elapsed / totalDuration) * 100
-        : 100;
-
-    progress = Math.max(0, Math.min(100, progress));
-
-    document.getElementById("progressFill").style.width =
-        progress + "%";
-
-    document.getElementById("progressPercent").textContent =
-        progress.toFixed(1) + "%";
-
-    // Before offer starts
-    if (now < OFFER_START) {
-
-        const remaining = OFFER_START - now;
-
-        setCountdown(remaining);
-
-        document.getElementById("timerStatus").textContent = "UPCOMING";
-        document.getElementById("progressLabel").textContent = "Offer starts in";
-
-        document.getElementById("timerStatus").style.color = "#e6c46a";
-
-        document.getElementById("verifyBtn").disabled = true;
-
-        return;
-    }
     document.addEventListener('contextmenu', e => e.preventDefault());
  document.addEventListener("gesturestart", e => e.preventDefault());
-    if (now >= OFFER_END) {
+const GOOGLE_FORM_URL =
+"https://forms.gle/tyfaPd7RfnFp9jp87";
 
-        setCountdown(0);
+const ACCOUNTS = [
 
-        document.getElementById("timerStatus").textContent = "ENDED";
-        document.getElementById("timerStatus").classList.add("timer-ended");
+  {
+    name: "Deepak T",
+    password: "Deepak@1",
 
-        document.getElementById("timerStatus").style.color = "#ff6262";
+    offers: [
 
-        document.getElementById("progressLabel").textContent = "Offer completed";
+      {
+        title: "Special Offer",
+        description: "An exclusive offer available for your account.",
+        code: "PXSP-u&_V1g",
+        image: "https://mfi0212.github.io/mfi.f/special.offer/offer.png",
+        expiry: "2026-12-24T14:00:00+05:30"
+      },
 
-        document.getElementById("progressPercent").textContent = "100%";
+      {
+        title: "Premium Offer",
+        description: "Your additional account offer.",
+        code: "PXSP-q[%2O0",
+        image: "https://mfi0212.github.io/mfi.f/special.offer/offer2.png",
+        expiry: "2026-12-25T14:00:00+05:30"
+      }
 
-        document.getElementById("progressFill").style.width = "100%";
+    ]
+  },
 
-        document.getElementById("verifyBtn").disabled = true;
+  {
+    name: "P.Chandrahass",
+    password: "Bhu@124",
 
-        document.getElementById("password").disabled = true;
+    offers: [
 
-        document.getElementById("password").placeholder = "Offer closed";
+      {
+        title: "Exclusive Deal",
+        description: "A special deal assigned to this account.",
+        code: "PXECLUSV-CE2v^$",
+        image: "https://mfi0212.github.io/MFI/service.solutions/VSL/special/offer.png",
+        expiry: "2027-02-15T18:00:00+05:30"
+      }
 
-        document.getElementById("offerBox").style.display = "none";
+    ]
+  },
+];
 
-        const resultBox = document.getElementById("result");
+let currentAccount = null;
+let countdownInterval = null;
 
-        resultBox.className = "result ended";
-        resultBox.style.display = "block";
 
-        resultBox.innerHTML =
-            "<strong>Offer has ended.</strong><br>The application period is now closed.";
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
 
-        offerVerified = false;
+  e.preventDefault();
 
-        return;
-    }
+  const password =
+    document.getElementById("password").value.trim();
 
-    // Active offer
-    const remaining = OFFER_END - now;
+  const account = ACCOUNTS.find(
+    a => a.password === password
+  );
 
-    setCountdown(remaining);
+  if (!account) {
+    document.getElementById("error").textContent =
+      "Incorrect password. Try again.";
+    return;
+  }
 
-    document.getElementById("timerStatus").textContent = "LIVE";
-    document.getElementById("timerStatus").classList.remove("timer-ended");
+  currentAccount = account;
 
-    document.getElementById("timerStatus").style.color = "#55d875";
+  document.getElementById("error").textContent = "";
+  document.getElementById("password").value = "";
 
-    document.getElementById("progressLabel").textContent = "Offer progress";
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
 
-    document.getElementById("verifyBtn").disabled = false;
+  document.getElementById("accountName").textContent =
+    account.name;
 
-    document.getElementById("password").disabled = false;
-}
-
-function setCountdown(milliseconds) {
-
-    const secondsTotal = Math.max(0, Math.floor(milliseconds / 1000));
-
-    const days = Math.floor(secondsTotal / 86400);
-    const hours = Math.floor((secondsTotal % 86400) / 3600);
-    const minutes = Math.floor((secondsTotal % 3600) / 60);
-    const seconds = secondsTotal % 60;
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
-}
-
-updateTimer();
-setInterval(updateTimer, 1000);
-
-
-// ELIGIBILITY VERIFICATION
-
-function checkEligibility() {
-
-    const password = document.getElementById("password").value.trim();
-
-    const resultBox = document.getElementById("result");
-    const offerBox = document.getElementById("offerBox");
-
-    const now = new Date();
-
-    resultBox.className = "result";
-    resultBox.style.display = "block";
-
-    offerBox.style.display = "none";
-    offerVerified = false;
-
-    if (now < OFFER_START) {
-
-        resultBox.classList.add("info");
-
-        resultBox.innerHTML =
-            `Offer has not started yet.<br>
-            Starts on <strong>${formatDate(OFFER_START)}</strong>`;
-
-        return;
-    }
-
-    if (now >= OFFER_END) {
-
-        resultBox.classList.add("ended");
-
-        resultBox.innerHTML =
-            "<strong>Offer has ended.</strong><br>Applications are closed.";
-
-        return;
-    }
-
-    if (password === "") {
-
-        resultBox.classList.add("error");
-        resultBox.textContent = "Enter the password.";
-
-        return;
-    }
-
-    if (password === CORRECT_PASSWORD) {
-
-        offerVerified = true;
-
-        resultBox.classList.add("success");
-
-        resultBox.innerHTML =
-            "Verified! Click Apply Now to claim the offer.";
-
-        offerBox.style.display = "block";
-
-    } else {
-
-        resultBox.classList.add("error");
-
-        resultBox.innerHTML =
-            "Incorrect password.<br>You are not eligible for this offer.";
-    }
-}
-
-
-// APPLY OFFER
-
-function applyOffer() {
-
-    if (!offerVerified || new Date() >= OFFER_END) {
-        alert("This offer is no longer available.");
-        updateTimer();
-        return;
-    }
-
-    window.location.href = APPLY_URL;
-}
-
-
-// ISSUE FORM
-
-function showIssueForm() {
-
-    window.location.href = ISSUE_URL;
-}
-
-function submitIssue() {
-
-    const text = document.getElementById("issueText").value.trim();
-
-    if (text === "") {
-        alert("Describe your issue before submitting.");
-        return;
-    }
-
-    alert("Your issue has been submitted successfully.\nOur support team will get back to you shortly.");
-
-    document.getElementById("issueText").value = "";
-
-    document.getElementById("issueBox").style.display = "none";
-}
-
-
-// ENTER KEY SUPPORT
-
-document.getElementById("password").addEventListener("keydown", function(e) {
-
-    if (e.key === "Enter") {
-        checkEligibility();
-    }
+  displayOffers(account.offers);
+  startCountdown();
 
 });
 
 
-// BACK BUTTON
+// ===================================
+// EXPIRY
+// ===================================
 
-function goBack() {
+function isExpired(offer) {
 
-    if (window.history.length > 1) {
-        window.history.back();
+  const expiry = new Date(offer.expiry).getTime();
+
+  return !Number.isFinite(expiry) || Date.now() >= expiry;
+
+}
+
+function getCountdown(expiry) {
+
+  const difference =
+    new Date(expiry).getTime() - Date.now();
+
+  if (!Number.isFinite(difference) || difference <= 0) {
+    return "Expired";
+  }
+
+  const days = Math.floor(
+    difference / 86400000
+  );
+
+  const hours = Math.floor(
+    difference / 3600000 % 24
+  );
+
+  const minutes = Math.floor(
+    difference / 60000 % 60
+  );
+
+  const seconds = Math.floor(
+    difference / 1000 % 60
+  );
+
+  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+}
+
+function formatExpiry(date) {
+
+  const value = new Date(date);
+
+  if (!Number.isFinite(value.getTime())) {
+    return "Invalid date";
+  }
+
+  return value.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Kolkata"
+  });
+
+}
+
+
+// ===================================
+// DISPLAY OFFERS
+// ===================================
+
+function displayOffers(offers) {
+
+  const list = document.getElementById("offerList");
+
+  document.getElementById("offerCount").textContent =
+    offers.length + (offers.length === 1 ? " offer" : " offers");
+
+  if (!offers.length) {
+    list.innerHTML =
+      '<div class="glass empty">No offers available for this account.</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  offers.forEach((offer, index) => {
+
+    const card = document.createElement("article");
+    card.className = "offer";
+    card.dataset.index = index;
+
+    const img = document.createElement("img");
+    img.src = offer.image;
+    img.alt = offer.title;
+
+    img.onerror = function() {
+      this.onerror = null;
+      this.src =
+        "https://placehold.co/900x450/171d2a/ffffff?text=Offer";
+    };
+
+    const content = document.createElement("div");
+    content.className = "offer-content";
+
+    const title = document.createElement("h3");
+    title.textContent = offer.title;
+
+    const description = document.createElement("p");
+    description.textContent = offer.description;
+
+    // Expiry
+
+    const expiry = document.createElement("div");
+    expiry.className = "expiry";
+
+    const expiryLeft = document.createElement("div");
+
+    const expiryLabel = document.createElement("div");
+    expiryLabel.className = "expiry-label";
+    expiryLabel.textContent = "TIME REMAINING";
+
+    const countdown = document.createElement("div");
+    countdown.className = "countdown";
+    countdown.dataset.countdown = index;
+
+    expiryLeft.append(expiryLabel, countdown);
+
+    const expiryRight = document.createElement("div");
+    expiryRight.className = "expiry-date";
+    expiryRight.textContent = "Ends " + formatExpiry(offer.expiry);
+
+    expiry.append(expiryLeft, expiryRight);
+
+    // Status
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.dataset.status = index;
+
+    // Offer code
+
+    const codeRow = document.createElement("div");
+    codeRow.className = "code-row";
+
+    const codeInfo = document.createElement("div");
+
+    const label = document.createElement("small");
+    label.textContent = "YOUR OFFER CODE";
+
+    const code = document.createElement("div");
+    code.className = "code";
+    code.textContent = offer.code;
+
+    codeInfo.append(label, code);
+
+    const copy = document.createElement("button");
+    copy.className = "copy";
+    copy.textContent = "Copy";
+
+    copy.onclick = () => copyCode(offer.code, copy);
+
+    codeRow.append(codeInfo, copy);
+
+    // Apply button
+
+    const apply = document.createElement("button");
+    apply.className = "apply";
+    apply.textContent = "Apply for this offer →";
+    apply.onclick = () => applyOffer(offer);
+
+    content.append(
+      title,
+      description,
+      expiry,
+      status,
+      codeRow,
+      apply
+    );
+
+    card.append(img, content);
+    list.appendChild(card);
+
+  });
+
+  updateCountdowns();
+
+}
+
+
+// ===================================
+// COPY CODE
+// ===================================
+
+async function copyCode(code, button) {
+
+  if (!currentAccount) return;
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(code);
     } else {
-        alert("No previous page available.");
+      prompt("Copy your offer code:", code);
+      return;
     }
+
+    button.textContent = "Copied!";
+
+    setTimeout(() => {
+      button.textContent = "Copy";
+    }, 1600);
+
+  } catch (error) {
+    prompt("Copy your offer code:", code);
+  }
+
+}
+
+
+// ===================================
+// UPDATE COUNTDOWN
+// ===================================
+
+function updateCountdowns() {
+
+  if (!currentAccount) return;
+
+  currentAccount.offers.forEach((offer, index) => {
+
+    const card = document.querySelector(
+      `.offer[data-index="${index}"]`
+    );
+
+    if (!card) return;
+
+    const countdown = card.querySelector(
+      `[data-countdown="${index}"]`
+    );
+
+    const status = card.querySelector(
+      `[data-status="${index}"]`
+    );
+
+    const apply = card.querySelector(".apply");
+    const copy = card.querySelector(".copy");
+
+    if (isExpired(offer)) {
+
+      countdown.textContent = "Expired";
+
+      status.textContent = "Expired";
+      status.classList.add("expired");
+
+      apply.disabled = true;
+      apply.textContent = "Offer Expired";
+
+      copy.disabled = true;
+      copy.style.opacity = ".35";
+
+    } else {
+
+      countdown.textContent =
+        getCountdown(offer.expiry);
+
+      status.textContent = "Active";
+      status.classList.remove("expired");
+
+      apply.disabled = false;
+      apply.textContent = "Apply for this offer →";
+
+      copy.disabled = false;
+      copy.style.opacity = "1";
+
+    }
+
+  });
+
+}
+
+
+// ===================================
+// TIMER
+// ===================================
+
+function startCountdown() {
+
+  clearInterval(countdownInterval);
+
+  updateCountdowns();
+
+  countdownInterval = setInterval(
+    updateCountdowns,
+    1000
+  );
+
+}
+
+
+// ===================================
+// APPLY
+// ===================================
+
+function applyOffer(offer) {
+
+  if (!currentAccount || isExpired(offer)) {
+    updateCountdowns();
+    return;
+  }
+
+  if (
+    !GOOGLE_FORM_URL ||
+    GOOGLE_FORM_URL.includes("YOUR_GOOGLE_FORM_LINK")
+  ) {
+    alert("Google Form link has not been configured.");
+    return;
+  }
+
+  const url = new URL(GOOGLE_FORM_URL);
+
+  // Optional Google Forms prefilled entry IDs.
+
+  const OFFER_CODE_ENTRY = "";
+  const ACCOUNT_ENTRY = "";
+
+  if (OFFER_CODE_ENTRY) {
+    url.searchParams.set(OFFER_CODE_ENTRY, offer.code);
+  }
+
+  if (ACCOUNT_ENTRY) {
+    url.searchParams.set(
+      ACCOUNT_ENTRY,
+      currentAccount.name
+    );
+  }
+
+  window.open(url.toString(), "_blank");
+
+}
+
+
+// ===================================
+// LOGOUT
+// ===================================
+
+function logout() {
+
+  clearInterval(countdownInterval);
+
+  countdownInterval = null;
+  currentAccount = null;
+
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login").style.display = "block";
 
 }
 
