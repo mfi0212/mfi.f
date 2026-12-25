@@ -226,7 +226,9 @@ input#password-input {
     border: none;
     color: var(--primary);
     cursor: pointer;
-    box-shadow: inset -0.8px 0 0 #0000001a, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001a, inset 0 -0.8px 0 #ffffff1f;
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     width: 85px;
     height: 45px;
@@ -256,11 +258,11 @@ button,input,a{
 
     header .title {
       flex: 1;
-      font-size: 17px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     }
 span.menu-option-icon {
     display: inline-flex;
@@ -1204,7 +1206,6 @@ flex: 0 0 auto;
 #app-header[data-view="chat"] .header-heading .subtitle {
 margin: 0;
 }
-    #app-header .title { font-size: 16px; letter-spacing: -.2px; }
     #app-header .subtitle { margin-top: 2px; }
     .header-more {
      width: 45px;
