@@ -236,7 +236,7 @@ input#password-input {
 button, input, a {
     transition: all 0.1s ease-in-out;
     }
-    button#back-btn span {
+    #back-btn span,.back-btn span{
 background: var(--text);
     font-size: 12px;
     color: var(--bg);
@@ -1913,7 +1913,10 @@ Amounts
   <!-- PAGE OVERLAYS -->
   <div class="page-overlay" id="page-overlay">
     <header>
-      <button class="back-btn" id="page-back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg></button>
+      <button style="    display: flex;" class="back-btn" id="page-back">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg>
+        <span>Back</span>
+    </button>
       <div class="title" id="page-title">Page</div>
     </header>
     <div class="page-content" id="page-content"></div>
