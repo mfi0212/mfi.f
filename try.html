@@ -270,18 +270,14 @@ span.menu-option-icon {
     display: inline-flex;
 }
     header .subtitle {
-     font-size: 25px;
-    background: var(--primary);
-    width: 35px;
-    height: 35px;
+    font-size: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 10px;
-    font-weight: 600;
+    font-weight: 400;
     color: white;
-    box-shadow: inset -0.8px 0 0 #0000001a, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001a, inset 0 -0.8px 0 #ffffff1f;
-    }
+    opacity: 50%;
+}
 
     main {
       flex: 1;
@@ -826,8 +822,8 @@ div#page-title {
     height: 45px;
     justify-content: center;
     align-items: center;
-    width: fit-content;
     gap: 10px;
+    min-width: 45%;
 }
 
 #app-header[data-view="amounts"] .header-heading,#app-header[data-view="borrow"] .header-heading,
@@ -837,7 +833,12 @@ div#page-title {
     position: relative;    cursor: pointer;
     transform: translate(-50%, 0);
 }
-
+#app-header .header-heading:active{
+  transition: all 0.2s ease-in-out;
+}
+   #app-header .header-heading:active {
+    transform: scale(0.90);
+}
 #app-header[data-view="amounts"] .header-heading .subtitle,#app-header[data-view="borrow"] .header-heading .subtitle,
 #app-header[data-view="settings"] .header-heading .subtitle {
     font-size: 12px;
@@ -977,12 +978,12 @@ color-mix(in srgb, var(--primary) 18%, transparent);
     .fee-result-row.total { border-top:1px solid var(--border); margin-top:6px; padding-top:13px; font-weight:700; font-size:16px; }
     .fee-rate-note { color:var(--text-secondary); font-size:12px; margin-top:8px; line-height:1.5; }
     .chat-solution-ad-wrap {
-   padding: 8px 10px 0 10px;
+ padding: 0 10px 0 10px;
     position: sticky;
-    top: 100px;
+    top: 70px;
     z-index: 1000;
     margin-top: 0;
-    border-radius: 0 0 86px 90px;
+    border-radius: 0 0 90px 90px;
     width: 100%;
     max-width: 600px;
   }
@@ -1109,7 +1110,7 @@ color-mix(in srgb, var(--primary) 18%, transparent);
       min-height: 100%;
       min-width: 0;
       flex: 1 0 auto;
-          padding-top: 100px;
+              padding-top: 75px;
     }
     .view.active { display: flex; }
     #view-amounts, #view-borrow, #view-settings { overflow: visible; }
@@ -1742,11 +1743,10 @@ position: absolute;
         <span>Back</span>
     </button>
       <div onclick="window.open('https://mfi0212.github.io/MFI/service.solutions/quantam/home','_self')" class="header-heading">
-        <div class="subtitle" id="header-sub"></div>
-        <div style="display: flex;
+          <div style="display: flex;
     flex-direction: column;">
             <div class="title" id="header-title">Amounts</div>
-            <span>MFI bot</span>
+            <div class="subtitle" id="header-sub"></div>
         </div>
       </div>
       <button class="header-more" id="header-more" aria-label="More options" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,14q-0.82,0-1.41-0.59T4,12t0.59-1.41T6,10q0.83,0 1.41,0.59Q8,11.18 8,12T7.41,13.41T6,14Zm6,0q-0.82,0-1.41-0.59T10,12t0.59-1.41T12,10t1.41,0.59Q14,11.18 14,12t-0.59,1.41T12,14Zm6,0q-0.82,0-1.41-0.59T16,12t0.59-1.41T18,10t1.41,0.59Q20,11.18 20,12t-0.59,1.41T18,14Z"/></svg></button>
@@ -3413,8 +3413,9 @@ function openChat(index) {
   document.getElementById("header-title").textContent =
     formatMoney(loan.amount);
 
-  document.getElementById("header-sub").textContent =
-    `${index + 1}`;
+ document.getElementById("header-sub").textContent =
+    `Loan ${index + 1}`;
+
 
   document.getElementById("back-btn").style.display = "flex";
   document.getElementById("bottom-nav").style.display = "none";
