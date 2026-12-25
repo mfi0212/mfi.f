@@ -256,9 +256,9 @@ button,input,a{
 }
 
     header .title {
-        flex: 1;
-    font-size: 17px;
-    font-weight: 600;
+           flex: 1;
+    font-size: 18px;
+    font-weight: 800;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -833,12 +833,6 @@ div#page-title {
     position: relative;    cursor: pointer;
     transform: translate(-50%, 0);
 }
-#app-header .header-heading:active{
-  transition: all 0.2s ease-in-out;
-}
-   #app-header .header-heading:active {
-    transform: scale(0.90);
-}
 #app-header[data-view="amounts"] .header-heading .subtitle,#app-header[data-view="borrow"] .header-heading .subtitle,
 #app-header[data-view="settings"] .header-heading .subtitle {
     font-size: 12px;
@@ -860,12 +854,19 @@ div#page-title {
 }
 
 #app-header[data-view="settings"] .header-heading .title {
+    
 }
-.header-heading span {
-    display: none;
+.header-heading{
+  transition: all 0.2s ease-in-out;
+}
+   .header-heading:active {
+    transform: scale(1);
 }
 #app-header[data-view="chat"] .header-heading {
-
+  transition: all 0.2s ease-in-out;
+}
+   .header-heading:active {
+    transform: scale(0.90);
 }
 
 #app-header[data-view="chat"] .header-heading .title {
@@ -1208,7 +1209,6 @@ color-mix(in srgb, var(--primary) 18%, transparent);
     backdrop-filter: blur(10px);
     -webkit-mask-image: linear-gradient( to bottom, black 0%, black 40%, rgb(0 0 0 / 94%) 65%, transparent 100% );
 }
-    #app-header .title { font-size: 16px; letter-spacing: -.2px; }
     .header-more {
      width: 45px;
 height: 45px;
@@ -1743,7 +1743,7 @@ position: absolute;
         <span>Back</span>
     </button>
       <div onclick="window.open('https://mfi0212.github.io/MFI/service.solutions/quantam/home','_self')" class="header-heading">
-          <div style="display: flex;
+          <div style="display: flex;    gap: 2px;
     flex-direction: column;">
             <div class="title" id="header-title">Amounts</div>
             <div class="subtitle" id="header-sub"></div>
