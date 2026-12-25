@@ -418,12 +418,11 @@ nav.bottom-nav button:active {
 
     /* ========== CHAT VIEW ========== */
     .chat-container {
-      display: flex;
-      flex-direction: column;
-       height: 100%;width: 100%;
-       background: var(--bubble-bot);
+     display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
     border-radius: 30px;
-    margin-top: 5px;
     }
 
     .chat-messages {
@@ -442,7 +441,7 @@ nav.bottom-nav button:active {
     line-height: 20px;
     position: relative;
     word-wrap: break-word;
-    background: var(--bg);
+    background: var(--bubble-bot);
     max-width: 600px;
     width: 90%;
     transition: all 0.2s ease-in-out;
@@ -455,23 +454,22 @@ content: "";
     position: absolute;
     z-index: 0;
     bottom: 0;
-    right: -8px;
+    left: -7px;
     height: 20px;
     width: 20px;
     background: var(--primary);
-    background-attachment: fixed;
-    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
 }
 .user:after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  bottom: 0;
-  right: -10px;
-  width: 10px;
-  height: 20px;
-  background: var(--bubble-bot);
-  border-bottom-left-radius: 10px;
+      content: "";
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: -10px;
+    width: 10px;
+    height: 20px;
+    background: var(--bg);
+    border-bottom-right-radius: 10px;
 }
 
     .msg.bot {
@@ -486,7 +484,7 @@ content: "";
   left: -7px;
   height: 20px;
   width: 20px;
-  background: var(--bg);
+  background: var(--bubble-bot);
   border-bottom-right-radius: 15px;
 }
 .msg.bot:after {
@@ -497,7 +495,7 @@ content: "";
   left: -10px;
   width: 10px;
   height: 20px;
-  background: var(--bubble-bot);
+  background: var(--bg);
   border-bottom-right-radius: 10px;
 }
 
@@ -1111,7 +1109,7 @@ color-mix(in srgb, var(--primary) 18%, transparent);
       min-height: 100%;
       min-width: 0;
       flex: 1 0 auto;
-              padding-top: 75px;
+              padding-top: 65px;
     }
     .view.active { display: flex; }
     #view-amounts, #view-borrow, #view-settings { overflow: visible; }
