@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,18 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#000000">
 <title>VSL | Tony Montana</title>
+
 <style>
 :root{
- --bg:#000000;
- --surface:#0a0a0c;
- --surface2:#111114;
- --surface3:#1a1a1f;
- --text:#f5f6fa;
- --muted:#8d93a1;
- --blue:#3478f6;
- --border:rgba(255,255,255,.09);
- --yellow:#f0b84b;
- --glass:rgba(18,18,22,.55);
+ --bg:#000;--surface:#0a0a0c;--surface2:#111114;--surface3:#1a1a1f;
+ --text:#f5f6fa;--muted:#8d93a1;--blue:#3478f6;
+ --border:rgba(255,255,255,.09);--yellow:#f0b84b;
+ --glass:rgba(18,18,22,.65);
  --glass-border:rgba(255,255,255,.12);
  --glass-highlight:rgba(255,255,255,.06);
 }
@@ -28,45 +24,28 @@ button{border:0;color:inherit;cursor:pointer}
 #app{height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 .hidden{display:none!important}
 
-/* Login */
+/* LOGIN */
 #loginScreen{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:25px}
 .login-card{width:100%;max-width:360px;text-align:center}
 .login-logo{width:68px;height:68px;border-radius:23px;background:var(--surface2);margin:0 auto 24px;display:grid;place-items:center;font-size:25px;font-weight:800;color:var(--blue)}
 .login-title{font-size:24px;font-weight:750;margin-bottom:8px}
 .login-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
-.login-input{width:100%;height:52px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);padding:0 16px;outline:none;text-align:center;letter-spacing:3px}
+.login-input{width:100%;height:52px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);padding:0 16px;outline:none;text-align:center;letter-spacing:2px}
 .primary-btn{height:50px;border-radius:15px;background:var(--blue);color:white;font-weight:650;width:100%;margin-top:12px}
 .login-error{font-size:12px;color:#ff626b;margin-top:12px;min-height:16px}
 
-/* ===== Floating Liquid Glass Header ===== */
+/* HEADER */
 .header{
-  position:absolute;
-  top:12px;
-  left:12px;
-  right:12px;
-  height:58px;
-  padding:0 12px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  z-index:8;
-  border-radius:22px;
-  background:var(--glass);
-  backdrop-filter:blur(28px) saturate(180%);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:
-    0 8px 32px rgba(0,0,0,.45),
-    inset 0 1px 0 var(--glass-highlight);
+ position:absolute;top:12px;left:12px;right:12px;height:58px;
+ padding:0 12px;display:flex;align-items:center;gap:12px;z-index:8;
+ border-radius:22px;background:var(--glass);
+ backdrop-filter:blur(28px) saturate(180%);
+ -webkit-backdrop-filter:blur(28px) saturate(180%);
+ border:1px solid var(--glass-border);
+ box-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 var(--glass-highlight);
 }
-.icon-btn{
-  width:38px;height:38px;border-radius:50%;
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.08);
-  flex-shrink:0;
-  border:1px solid rgba(255,255,255,.06);
-}
-.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);flex-shrink:0;border:1px solid rgba(255,255,255,.06)}
+.icon-btn svg,.composer-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .profile{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surface3);flex-shrink:0}
 .header-info{flex:1;min-width:0}
 .header-name{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -74,130 +53,108 @@ button{border:0;color:inherit;cursor:pointer}
 .upload-label{cursor:pointer}
 #avatarUpload{display:none}
 
-/* Pinned sections – floating glass strip */
+/* PINNED */
 .pinned{
-  position:absolute;
-  top:82px;
-  left:12px;
-  right:12px;
-  z-index:7;
-  flex-shrink:0;
-  padding:10px 4px;
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  border-radius:18px;
-  background:var(--glass);
-  backdrop-filter:blur(22px) saturate(160%);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
-  border:1px solid var(--glass-border);
-  box-shadow:0 6px 24px rgba(0,0,0,.35), inset 0 1px 0 var(--glass-highlight);
+ position:absolute;top:82px;left:12px;right:12px;z-index:7;
+ padding:10px 4px;display:flex;gap:9px;overflow-x:auto;
+ scrollbar-width:none;border-radius:18px;background:var(--glass);
+ backdrop-filter:blur(22px) saturate(160%);
+ -webkit-backdrop-filter:blur(22px) saturate(160%);
+ border:1px solid var(--glass-border);
+ box-shadow:0 6px 24px rgba(0,0,0,.35),inset 0 1px 0 var(--glass-highlight);
 }
 .pinned::-webkit-scrollbar{display:none}
-.pin{
-  flex-shrink:0;min-width:94px;
-  padding:10px 13px;
-  border:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.05);
-  border-radius:14px;
-  text-align:left;
-}
-.pin.active{
-  border-color:var(--blue);
-  background:rgba(52,120,246,.18);
-}
+.pin{flex-shrink:0;min-width:94px;padding:10px 13px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05);border-radius:14px;text-align:left}
+.pin.active{border-color:var(--blue);background:rgba(52,120,246,.18)}
 .pin-label{font-size:12px;font-weight:650}
 .pin-value{font-size:11px;color:var(--muted);margin-top:4px}
 .offer-pin{border-color:rgba(255,190,75,.28);background:rgba(255,190,75,.08)}
-.offer-pin.active{border-color:var(--yellow)}
 
-/* Chat – leave space for floating header + pinned + bottom bar */
+/* CHAT */
 #conversation{
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  padding:160px 16px 110px;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  scroll-behavior:smooth;
+ flex:1;min-height:0;overflow-y:auto;
+ padding:160px 16px 110px;
+ display:flex;flex-direction:column;gap:13px;
+ scroll-behavior:smooth;
 }
-.message-row{display:flex;width:100%}
+.message-row{display:flex;width:100%;animation:messageEnter .32s cubic-bezier(.2,.8,.2,1) both}
 .message-row.bot{justify-content:flex-start}
 .message-row.user{justify-content:flex-end}
+.message-row.selection{justify-content:flex-end}
+
+@keyframes messageEnter{
+ from{opacity:0;transform:translateY(12px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
 .bubble{max-width:85%;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .bot .bubble{background:var(--surface2);border-bottom-left-radius:6px}
 .user .bubble{background:var(--blue);border-bottom-right-radius:6px;color:white}
-.message-row.selection{justify-content:flex-end}
-.selection-bubble{max-width:85%;padding:11px 15px;background:rgba(52,120,246,.10);border:1px solid rgba(52,120,246,.38);border-radius:17px 17px 5px 17px;color:#b9d0ff;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#75a5ff;text-underline-offset:4px}
-.detail-card{width:100%;max-width:360px;padding:16px;border-radius:18px;background:var(--surface2);border:1px solid var(--border)}
+.selection-bubble{max-width:85%;padding:11px 15px;background:rgba(52,120,246,.10);border:1px solid rgba(52,120,246,.38);border-radius:17px 17px 5px 17px;color:#b9d0ff;font-size:13px;font-weight:600}
+
+.detail-card{
+ width:100%;max-width:360px;padding:16px;border-radius:18px;
+ background:var(--surface2);border:1px solid var(--border);
+ animation:detailEnter .55s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes detailEnter{
+ 0%{opacity:0;transform:translateY(20px) scale(.94)}
+ 65%{opacity:1;transform:translateY(-3px) scale(1.01)}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
+}
 .detail-title{font-size:12px;color:var(--muted);margin-bottom:7px}
-.detail-value{font-size:24px;font-weight:750;letter-spacing:-.5px}
-.detail-note{font-size:11px;color:var(--muted);margin-top:8px}
-.offer-card{width:100%;max-width:380px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface2)}
+.detail-value{font-size:24px;font-weight:750;letter-spacing:-.5px;animation:valueReveal .65s .12s cubic-bezier(.16,1,.3,1) both}
+@keyframes valueReveal{
+ from{opacity:0;transform:translateY(10px);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.detail-note{font-size:11px;color:var(--muted);margin-top:8px;animation:messageEnter .5s .2s both}
+
+.offer-card{width:100%;max-width:380px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface2);animation:detailEnter .5s both}
 .offer-card img{width:100%;display:block;max-height:300px;object-fit:cover}
 .offer-card a{display:block;text-decoration:none;text-align:center;padding:14px;color:white;background:var(--blue);font-size:13px;font-weight:650}
 .empty-hint{font-size:12px;color:var(--muted);text-align:center;margin:auto;padding:20px}
 
-/* ===== Floating Liquid Glass Bottom Composer ===== */
+/* TELEGRAM TYPING INDICATOR */
+.typing-bubble{
+ display:flex;align-items:center;gap:5px;min-width:65px;
+ min-height:39px;padding:12px 16px;
+}
+.typing-bubble i{
+ width:6px;height:6px;border-radius:50%;
+ background:var(--muted);
+ animation:typingPulse .8s infinite ease-in-out;
+}
+.typing-bubble i:nth-child(2){animation-delay:.14s}
+.typing-bubble i:nth-child(3){animation-delay:.28s}
+@keyframes typingPulse{
+ 0%,60%,100%{opacity:.3;transform:translateY(0)}
+ 30%{opacity:1;transform:translateY(-5px)}
+}
+
+/* FLOATING COMPOSER */
 .bottom-wrap{
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:12px 14px calc(14px + env(safe-area-inset-bottom));
-  background:linear-gradient(transparent,rgba(0,0,0,.65) 40%);
-  z-index:8;
-  pointer-events:none;
+ position:absolute;bottom:0;left:0;right:0;
+ padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+ background:linear-gradient(transparent,rgba(0,0,0,.65) 40%);
+ z-index:8;pointer-events:none;
 }
 .composer{
-  pointer-events:auto;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:8px;
-  min-height:62px;
-  border-radius:28px;
-  background:var(--glass);
-  backdrop-filter:blur(28px) saturate(180%);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:
-    0 10px 40px rgba(0,0,0,.5),
-    0 2px 12px rgba(0,0,0,.3),
-    inset 0 1px 0 var(--glass-highlight);
+ pointer-events:auto;display:flex;align-items:center;gap:8px;
+ padding:8px;min-height:62px;border-radius:28px;
+ background:var(--glass);backdrop-filter:blur(28px) saturate(180%);
+ -webkit-backdrop-filter:blur(28px) saturate(180%);
+ border:1px solid var(--glass-border);
+ box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 1px 0 var(--glass-highlight);
 }
-.composer-btn{
-  width:42px;height:42px;
-  flex-shrink:0;
-  border-radius:50%;
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.06);
-}
-.composer-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#messageInput{
-  flex:1;min-width:0;
-  background:transparent;border:0;outline:none;
-  color:var(--text);font-size:14px;padding:9px 2px;
-}
+.composer-btn{width:42px;height:42px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.06)}
+#messageInput{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font-size:14px;padding:9px 2px}
 #messageInput::placeholder{color:var(--muted)}
 .send-btn{background:var(--blue)!important;border-color:transparent!important}
 .send-btn svg{stroke:white}
 
-/* Menu */
+/* MENU */
 .sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:10;display:flex;align-items:flex-end}
-.menu-sheet{
-  width:100%;max-height:82%;overflow-y:auto;
-  background:rgba(12,12,16,.92);
-  backdrop-filter:blur(40px) saturate(180%);
-  -webkit-backdrop-filter:blur(40px) saturate(180%);
-  border:1px solid var(--glass-border);
-  border-radius:28px 28px 0 0;
-  padding:12px 17px calc(22px + env(safe-area-inset-bottom));
-  box-shadow:0 -8px 40px rgba(0,0,0,.5);
-}
+.menu-sheet{width:100%;max-height:82%;overflow-y:auto;background:rgba(12,12,16,.94);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--glass-border);border-radius:28px 28px 0 0;padding:12px 17px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.5)}
 .sheet-handle{width:38px;height:4px;border-radius:5px;background:rgba(255,255,255,.25);margin:0 auto 18px}
 .menu-heading{font-size:12px;font-weight:700;color:var(--muted);margin:18px 3px 9px;text-transform:uppercase;letter-spacing:.7px}
 .menu-item{display:flex;align-items:center;gap:13px;width:100%;min-height:49px;padding:9px 11px;border-radius:13px;background:transparent;text-align:left}
@@ -208,6 +165,7 @@ button{border:0;color:inherit;cursor:pointer}
 .mi-arrow{color:var(--muted);font-size:17px}
 .menu-item.locked{opacity:.38}
 .menu-item.locked .mi-arrow{font-size:13px}
+
 #toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(30,30,36,.95);backdrop-filter:blur(16px);color:white;padding:10px 16px;border-radius:13px;font-size:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;border:1px solid var(--glass-border)}
 #toast.show{opacity:1}
 
@@ -217,76 +175,77 @@ button{border:0;color:inherit;cursor:pointer}
 .theme-choice{padding:9px 13px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12px;border:1px solid var(--border)}
 .color-row{display:flex;align-items:center;gap:10px;margin-top:14px}
 #mainColorPicker{width:42px;height:34px;border:0;background:transparent;padding:0}
-.typing-bubble{display:flex;align-items:center;gap:5px;min-width:56px}
-.typing-bubble i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typingPulse .9s infinite ease-in-out}
-.typing-bubble i:nth-child(2){animation-delay:.14s}
-.typing-bubble i:nth-child(3){animation-delay:.28s}
-@keyframes typingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
 .delay-actions{display:flex;gap:9px;margin-top:13px}
 .delay-actions button{flex:1;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:650}
 .delay-yes{background:var(--blue);color:white}
 .delay-no{background:rgba(255,255,255,.08);color:var(--text)}
 
-/* Light theme override (kept for compatibility) */
 body.light-theme{
-  --bg:#f3f4f7;--surface:#fff;--surface2:#e9ebf0;--surface3:#dfe2e9;
-  --text:#151821;--muted:#687080;--border:rgba(0,0,0,.09);
-  --glass:rgba(255,255,255,.72);--glass-border:rgba(0,0,0,.08);--glass-highlight:rgba(255,255,255,.5);
+ --bg:#f3f4f7;--surface:#fff;--surface2:#e9ebf0;--surface3:#dfe2e9;
+ --text:#151821;--muted:#687080;--border:rgba(0,0,0,.09);
+ --glass:rgba(255,255,255,.8);--glass-border:rgba(0,0,0,.08);
+ --glass-highlight:rgba(255,255,255,.5);
 }
-body.light-theme .header,
-body.light-theme .pinned,
-body.light-theme .composer{box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.6)}
-body.light-theme .menu-sheet{background:rgba(255,255,255,.92)}
+body.light-theme .header,body.light-theme .pinned,body.light-theme .composer{box-shadow:0 8px 32px rgba(0,0,0,.08)}
+body.light-theme .menu-sheet{background:rgba(255,255,255,.95)}
 </style>
 </head>
+
 <body>
 <div id="app">
 
- <div id="loginScreen">
-  <div class="login-card">
-   <div class="login-logo">V</div>
-   <div class="login-title">Welcome back</div>
-   <div class="login-sub">Sign in to view your VSL account</div>
-   <input id="passwordInput" class="login-input" type="text" placeholder="Enter password">
-   <button class="primary-btn" onclick="login()">Continue</button>
-   <div id="loginError" class="login-error"></div>
-  </div>
+<div id="loginScreen">
+ <div class="login-card">
+  <div class="login-logo">V</div>
+  <div class="login-title">Welcome back</div>
+  <div class="login-sub">Sign in to view your VSL account</div>
+  <input id="passwordInput" class="login-input" type="text" placeholder="Enter password">
+  <button class="primary-btn" onclick="login()">Continue</button>
+  <div id="loginError" class="login-error"></div>
  </div>
+</div>
 
- <header class="header">
-  <button class="icon-btn" onclick="goBack()" aria-label="Back">
-   <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+<header class="header">
+ <button class="icon-btn" onclick="goBack()" aria-label="Back">
+  <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+ </button>
+ <label class="upload-label" for="avatarUpload">
+  <img id="profileImage" class="profile" alt="Profile picture">
+ </label>
+ <input id="avatarUpload" type="file" accept="image/*">
+ <div class="header-info">
+  <div class="header-name" id="headerName">Tony Montana</div>
+  <div class="header-sub" id="headerSub">Premium+ account</div>
+ </div>
+</header>
+
+<div class="pinned" id="pinnedSections"></div>
+<main id="conversation"><div class="empty-hint">Sign in to continue.</div></main>
+
+<div class="bottom-wrap">
+ <div class="composer">
+  <button class="composer-btn" onclick="openMenu()" aria-label="Menu">
+   <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
-  <label class="upload-label" for="avatarUpload"><img id="profileImage" class="profile" alt="Profile picture"></label>
-  <input id="avatarUpload" type="file" accept="image/*">
-  <div class="header-info">
-   <div class="header-name" id="headerName">Tony Montana</div>
-   <div class="header-sub">Premium+ account</div>
-  </div>
- </header>
-
- <div class="pinned" id="pinnedSections"></div>
- <main id="conversation"><div class="empty-hint">Sign in to continue.</div></main>
-
- <div class="bottom-wrap">
-  <div class="composer">
-   <button class="composer-btn" onclick="openMenu()" aria-label="Menu">
-    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-   </button>
-   <input id="messageInput" type="text" placeholder="Message..." autocomplete="off">
-   <button class="composer-btn send-btn" onclick="sendMessage()" aria-label="Send">
-    <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
-   </button>
-   <button class="composer-btn" onclick="shareAmount()" aria-label="Share">
-    <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
-   </button>
-  </div>
+  <input id="messageInput" type="text" placeholder="Message..." autocomplete="off">
+  <button class="composer-btn send-btn" onclick="sendMessage()" aria-label="Send">
+   <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+  </button>
+  <button class="composer-btn" onclick="shareAmount()" aria-label="Share">
+   <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+  </button>
  </div>
+</div>
 
- <div id="menuBackdrop" class="sheet-backdrop hidden" onclick="backdropClose(event)">
-  <div class="menu-sheet"><div class="sheet-handle"></div><div id="menuContent"></div></div>
+<div id="menuBackdrop" class="sheet-backdrop hidden" onclick="backdropClose(event)">
+ <div class="menu-sheet">
+  <div class="sheet-handle"></div>
+  <div id="menuContent"></div>
  </div>
- <div id="toast"></div>
+</div>
+
+<div id="toast"></div>
 </div>
 
 <script>
@@ -311,16 +270,9 @@ const ACCOUNTS={
    {amount:155000,interest:4500,borrowed:"08-09-2024",return:"08-10-2026",overdueFee:50}
   ],
   access:{
-   "Delay It":true,
-   "Split Pay":true,
-   "Buy Limit":true,
-   "Pre-Saver":false,
-   "Lendlink-Mid":false,
-   "Mining bot":false,
-   "BotPay":false,
-   "Tomar Juntos":false,
-   "BsRora-Atdo":false,
-   "STL":false
+   "Delay It":true,"Split Pay":true,"Buy Limit":true,
+   "Pre-Saver":false,"Lendlink-Mid":false,"Mining bot":false,
+   "BotPay":false,"Tomar Juntos":false,"BsRora-Atdo":false,"STL":false
   }
  },
  "Deepak Tallapudi":{
@@ -338,43 +290,31 @@ const ACCOUNTS={
   showSpecialNotice:"no",
   specialNoticeText:"Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈. Tap the banner below to open and view your offer.",
   loans:[
-    { amount: 8000, interest: 2480, borrowed: "22-11-2026", return: "22-01-2027", overdueFee: 50 },
-          { amount: 15000, interest: 2700, borrowed: "24-12-2026", return: "24-01-2027", overdueFee: 50 },
+   {amount:8000,interest:2480,borrowed:"22-11-2026",return:"22-01-2027",overdueFee:50},
+   {amount:15000,interest:2700,borrowed:"24-12-2026",return:"24-01-2027",overdueFee:50}
   ],
   access:{
-   "Delay It":true,
-   "Split Pay":true,
-   "Buy Limit":true,
-   "Pre-Saver":false,
-   "Lendlink-Mid":false,
-   "Mining bot":false,
-   "BotPay":false,
-   "Tomar Juntos":false,
-   "BsRora-Atdo":false,
-   "STL":false
+   "Delay It":true,"Split Pay":true,"Buy Limit":true,
+   "Pre-Saver":false,"Lendlink-Mid":false,"Mining bot":false,
+   "BotPay":false,"Tomar Juntos":false,"BsRora-Atdo":false,"STL":false
   }
  }
 };
 
-/* Put your actual URLs here */
+/* CONFIGURATION URLS */
 const GOOGLE_SHEET_URL="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit";
 const ISSUE_FORM_URL="https://forms.gle/YOUR_ISSUE_FORM";
 const TAKE_MONEY_URL="https://YOUR-TAKE-MONEY-APPLICATION-LINK.com";
+
 const SERVICE_URLS={
- "Delay It":"#",
- "Split Pay":"#",
- "Buy Limit":"#",
+ "Delay It":"#","Split Pay":"#","Buy Limit":"#",
  "Pre-Saver":"https://YOUR-PRE-SAVER-SITE.com",
- "Lendlink-Mid":"#",
- "Mining bot":"#",
- "BotPay":"#",
+ "Lendlink-Mid":"#","Mining bot":"#","BotPay":"#",
  "Tomar Juntos":"https://YOUR-TOMAR-JUNTOS-SITE.com",
- "BsRora-Atdo":"#",
- "STL":"#"
+ "BsRora-Atdo":"#","STL":"#"
 };
 
-/* SERVICE SETTINGS */
-const DELAY_IT_RATE=7;       // 7 percent
+const DELAY_IT_RATE=7;
 const BUY_LIMIT_MINIMUM=50000;
 
 let account=ACCOUNTS["Tony Montana"];
@@ -382,14 +322,20 @@ let selectedSection="welcome";
 let activeLoanIndex=null;
 let conversations={};
 let loggedIn=false;
-let serviceMode=null; // delayAmount, buyLimitAmount, or takeMoneyAmount
+let serviceMode=null;
 let activeTakeMoneyRate=null;
 
+/* BACK BUTTON STATE */
+let backTapCount=0;
+
+/* HELPERS */
 const $=id=>document.getElementById(id);
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 function parseDate(value){
  const p=value.split("-");
@@ -416,51 +362,69 @@ function conversationKey(){
  return "welcome";
 }
 function toast(message){
- $("toast").textContent=message;$("toast").classList.add("show");
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
  setTimeout(()=>$("toast").classList.remove("show"),2100);
 }
-function login() {
-  const entered = $("passwordInput").value.trim();
-  let matched = null;
 
-  for (const key in ACCOUNTS) {
-    if (ACCOUNTS[key].password === entered) {
-      matched = ACCOUNTS[key];
-      break;
-    }
-  }
-
-  if (!matched) {
-    $("loginError").textContent = "Incorrect password. try again.";
-    return;
-  }
-
-  account = matched;          // switch to the correct account
-  loggedIn = true;
-  $("loginScreen").classList.add("hidden");
-  applyPreferences();
-  $("headerName").textContent = account.displayName;
-  $("profileImage").src = localStorage.getItem("vsl_avatar_" + account.displayName) || "";
-
-  conversations = {
-    welcome: [{ type: "bot", text: "Welcome " + account.displayName + " 👋" }],
-    offer: []
-  };
-  account.loans.forEach((_, i) => conversations["amount" + i] = []);
-  buildPinned();
-
-  const shared = new URLSearchParams(location.search).get("amount");
-  if (shared !== null && account.loans[Number(shared)]) {
-    selectAmount(Number(shared));
-  } else {
-    renderConversation();
-  }
+/* MESSAGE STORAGE */
+function pushMessage(key,message){
+ if(!conversations[key])conversations[key]=[];
+ conversations[key].push(message);
 }
-$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+
+/* LOGIN */
+function login(){
+ const entered=$("passwordInput").value.trim();
+ let matched=null;
+
+ for(const key in ACCOUNTS){
+  if(ACCOUNTS[key].password===entered){
+   matched=ACCOUNTS[key];
+   break;
+  }
+ }
+
+ if(!matched){
+  $("loginError").textContent="Incorrect password. Try again.";
+  return;
+ }
+
+ account=matched;
+ loggedIn=true;
+ backTapCount=0;
+ $("loginScreen").classList.add("hidden");
+
+ applyPreferences();
+ $("headerName").textContent=account.displayName;
+ $("headerSub").textContent=account.premiumType+" account";
+ $("profileImage").src=localStorage.getItem("vsl_avatar_"+account.displayName)||"";
+
+ conversations={
+  welcome:[{type:"bot",text:"Welcome "+account.displayName+" 👋"}],
+  offer:[]
+ };
+
+ account.loans.forEach((_,i)=>conversations["amount"+i]=[]);
+
+ buildPinned();
+
+ const shared=new URLSearchParams(location.search).get("amount");
+ if(shared!==null&&account.loans[Number(shared)]){
+  selectAmount(Number(shared));
+ }else{
+  renderConversation();
+ }
+}
+$("passwordInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")login();
+});
 
 /* PROFILE */
 $("avatarUpload").addEventListener("change",function(){
- const file=this.files?.[0];if(!file)return;
+ const file=this.files?.[0];
+ if(!file)return;
+
  const reader=new FileReader();
  reader.onload=()=>{
   $("profileImage").src=reader.result;
@@ -471,28 +435,45 @@ $("avatarUpload").addEventListener("change",function(){
 
 /* PINNED AMOUNTS */
 function buildPinned(){
- const container=$("pinnedSections");container.innerHTML="";
+ const container=$("pinnedSections");
+ container.innerHTML="";
+
  if(hasOffer()){
-  const b=document.createElement("button");b.className="pin offer-pin";b.id="pin-offer";
+  const b=document.createElement("button");
+  b.className="pin offer-pin";
+  b.id="pin-offer";
   b.innerHTML='<div class="pin-label">Special offer</div><div class="pin-value">Available for you</div>';
-  b.onclick=showOffer;container.appendChild(b);
+  b.onclick=showOffer;
+  container.appendChild(b);
  }
+
  account.loans.forEach((loan,i)=>{
-  const b=document.createElement("button");b.className="pin";b.id="pin-amount-"+i;
+  const b=document.createElement("button");
+  b.className="pin";
+  b.id="pin-amount-"+i;
   b.innerHTML='<div class="pin-label">Amount '+(i+1)+'</div><div class="pin-value">'+money(loan.amount)+'</div>';
-  b.onclick=()=>selectAmount(i);container.appendChild(b);
+  b.onclick=()=>selectAmount(i);
+  container.appendChild(b);
  });
 }
+
 function updatePinned(){
  document.querySelectorAll(".pin").forEach(x=>x.classList.remove("active"));
  if(selectedSection==="offer")$("pin-offer")?.classList.add("active");
  if(selectedSection==="amount")$("pin-amount-"+activeLoanIndex)?.classList.add("active");
 }
+
 function selectAmount(index){
  if(!loggedIn||!account.loans[index])return;
- activeLoanIndex=index;selectedSection="amount";serviceMode=null;updatePinned();
+
+ activeLoanIndex=index;
+ selectedSection="amount";
+ serviceMode=null;
+ $("messageInput").placeholder="Message...";
+ updatePinned();
+
  if(conversations["amount"+index].length===0){
-  conversations["amount"+index].push({
+  pushMessage("amount"+index,{
    type:"bot",
    text:"You selected Amount "+(index+1)+", which is "+money(account.loans[index].amount)+". Send a message to ask about this amount, or select a detail from the menu."
   });
@@ -500,56 +481,221 @@ function selectAmount(index){
  renderConversation();
 }
 
+/* ANIMATED NUMBER DISPLAY */
+function animateNumber(element,target,prefix="",suffix=""){
+ const duration=850;
+ const start=performance.now();
+
+ function frame(now){
+  if(!element.isConnected)return;
+  const progress=Math.min((now-start)/duration,1);
+  const eased=1-Math.pow(1-progress,4);
+  const value=Math.round(target*eased);
+  element.textContent=prefix+value.toLocaleString("en-IN")+suffix;
+
+  if(progress<1)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+
 /* CHAT RENDERING */
 function renderConversation(){
- const box=$("conversation");box.innerHTML="";
+ const box=$("conversation");
+ box.innerHTML="";
+
  const messages=conversations[conversationKey()]||[];
- if(!messages.length){box.innerHTML='<div class="empty-hint">Send a message to get started.</div>';return}
+
+ if(!messages.length){
+  box.innerHTML='<div class="empty-hint">Send a message to get started.</div>';
+  return;
+ }
 
  messages.forEach(m=>{
-  if(m.type==="typing"){const row=document.createElement("div");row.className="message-row bot";row.innerHTML='<div class="bubble typing-bubble"><i></i><i></i><i></i></div>';box.appendChild(row);return;}
-  if(m.type==="takeMoneyPrompt" || m.type==="delayItPrompt"){
+  if(m.type==="typing"){
+   const row=document.createElement("div");
+   row.className="message-row bot";
+   row.innerHTML='<div class="bubble typing-bubble"><i></i><i></i><i></i></div>';
+   box.appendChild(row);
+   return;
+  }
+
+  if(m.type==="takeMoneyPrompt"||m.type==="delayItPrompt"){
    const isDelay=m.type==="delayItPrompt";
-   const row=document.createElement("div");row.className="message-row bot";
-   row.innerHTML='<div class="bubble">'+(isDelay?'Would you like to apply for Delay It now?':'Would you like to take money now?')+'<div class="delay-actions"><button class="delay-yes" onclick="'+(isDelay?'confirmDelayIt()':'confirmTakeMoney()')+'">Yes</button><button class="delay-no" onclick="'+(isDelay?'declineDelayIt()':'declineTakeMoney()')+'">No</button></div></div>';
-   box.appendChild(row);return;
+   const row=document.createElement("div");
+   row.className="message-row bot";
+   row.innerHTML=
+    '<div class="bubble">'+
+    (isDelay?'Would you like to apply for Delay It now?':'Would you like to take money now?')+
+    '<div class="delay-actions">'+
+    '<button class="delay-yes" onclick="'+(isDelay?'confirmDelayIt()':'confirmTakeMoney()')+'">Yes</button>'+
+    '<button class="delay-no" onclick="'+(isDelay?'declineDelayIt()':'declineTakeMoney()')+'">No</button>'+
+    '</div></div>';
+   box.appendChild(row);
+   return;
   }
+
   if(m.type==="detail"){
-   const row=document.createElement("div");row.className="message-row bot";
-   row.innerHTML='<div class="detail-card"><div class="detail-title">'+escapeHTML(m.label)+'</div><div class="detail-value">'+escapeHTML(m.value)+'</div>'+(m.note?'<div class="detail-note">'+escapeHTML(m.note)+'</div>':'')+'</div>';
-   box.appendChild(row);return;
+   const row=document.createElement("div");
+   row.className="message-row bot";
+
+   const card=document.createElement("div");
+   card.className="detail-card";
+
+   const title=document.createElement("div");
+   title.className="detail-title";
+   title.textContent=m.label;
+
+   const value=document.createElement("div");
+   value.className="detail-value";
+
+   const note=document.createElement("div");
+   note.className="detail-note";
+   note.textContent=m.note||"";
+
+   card.append(title,value);
+   if(m.note)card.appendChild(note);
+   row.appendChild(card);
+   box.appendChild(row);
+
+   /* Animate currency values */
+   const match=String(m.value).match(/^₹([\d,]+)$/);
+   if(match){
+    animateNumber(value,Number(match[1].replace(/,/g,"")),"₹");
+   }else{
+    value.textContent=m.value;
+   }
+   return;
   }
+
   if(m.type==="offer"){
-   const row=document.createElement("div");row.className="message-row bot";
-   row.innerHTML='<div class="offer-card"><img src="'+escapeHTML(account.customContent.value)+'" alt="Special offer"><a href="'+escapeHTML(account.customContent.url)+'" target="_blank" rel="noopener">View your offer</a></div>';
-   box.appendChild(row);return;
+   const row=document.createElement("div");
+   row.className="message-row bot";
+   row.innerHTML=
+    '<div class="offer-card">'+
+    '<img src="'+escapeHTML(account.customContent.value)+'" alt="Special offer">'+
+    '<a href="'+escapeHTML(account.customContent.url)+'" target="_blank" rel="noopener">View your offer</a>'+
+    '</div>';
+   box.appendChild(row);
+   return;
   }
+
   const row=document.createElement("div");
+
   if(m.type==="selection"){
    row.className="message-row selection";
    row.innerHTML='<div class="selection-bubble">'+escapeHTML(m.text)+'</div>';
   }else{
    row.className="message-row "+(m.type==="user"?"user":"bot");
-   row.innerHTML='<div class="bubble">'+escapeHTML(m.text)+'</div>';
+   const bubble=document.createElement("div");
+   bubble.className="bubble";
+   row.appendChild(bubble);
+   box.appendChild(row);
+
+   /* Every bot message uses typing animation */
+   if(m.type==="bot"){
+    if(!m._typed){
+     m._typed=true;
+     animateBotText(bubble,m.text);
+    }else{
+     bubble.textContent=m.text;
+    }
+   }else{
+    bubble.textContent=m.text;
+   }
+   return;
   }
+
   box.appendChild(row);
  });
+
  box.scrollTop=box.scrollHeight;
+}
+
+/* TELEGRAM-STYLE TYPEWRITER */
+function animateBotText(element,text){
+ const full=String(text||"");
+ element.textContent="";
+ element.classList.add("typing-text");
+
+ let index=0;
+ const speed=22;
+
+ function type(){
+  if(!element.isConnected)return;
+
+  index++;
+  element.textContent=full.slice(0,index);
+
+  const box=$("conversation");
+  box.scrollTop=box.scrollHeight;
+
+  if(index<full.length){
+   setTimeout(type,speed);
+  }else{
+   element.classList.remove("typing-text");
+  }
+ }
+
+ type();
+}
+
+/* ANIMATED BOT REPLY */
+function addBotReply(text,key=conversationKey()){
+ const list=conversations[key]||(conversations[key]=[]);
+ const token="typing_"+Date.now()+"_"+Math.random();
+
+ list.push({type:"typing",token});
+ renderConversation();
+
+ const delay=850+Math.floor(Math.random()*650);
+
+ setTimeout(()=>{
+  const index=list.findIndex(m=>m.token===token);
+  if(index<0)return;
+
+  list[index]={type:"bot",text:String(text),_typed:false};
+  renderConversation();
+ },delay);
+}
+
+/* ANIMATED BOT PROMPT */
+function addBotPrompt(type,key=conversationKey()){
+ const list=conversations[key]||(conversations[key]=[]);
+ const token="prompt_"+Date.now()+"_"+Math.random();
+
+ list.push({type:"typing",token});
+ renderConversation();
+
+ setTimeout(()=>{
+  const index=list.findIndex(m=>m.token===token);
+  if(index<0)return;
+
+  list[index]={type};
+  renderConversation();
+ },900);
 }
 
 /* OFFER */
 function showOffer(){
  if(!hasOffer())return;
- selectedSection="offer";activeLoanIndex=null;serviceMode=null;updatePinned();
+
+ selectedSection="offer";
+ activeLoanIndex=null;
+ serviceMode=null;
+ updatePinned();
+
  if(conversations.offer.length===0){
-  if(account.showSpecialNotice==="yes"&&account.specialNoticeText)
+  if(account.showSpecialNotice==="yes"&&account.specialNoticeText){
    conversations.offer.push({type:"bot",text:account.specialNoticeText});
+  }
   conversations.offer.push({type:"offer"});
  }
- renderConversation();closeMenu();
+
+ renderConversation();
+ closeMenu();
 }
 
-/* AMOUNT DETAILS */
+/* DETAILS */
 const DETAIL_OPTIONS=[
  {key:"interest",label:"Interest",icon:"percent"},
  {key:"total",label:"Total",icon:"sum"},
@@ -559,20 +705,38 @@ const DETAIL_OPTIONS=[
  {key:"fine",label:"Overdue fine",icon:"clock"},
  {key:"days",label:"Days left",icon:"hourglass"}
 ];
+
 function getDetail(loan,key){
- const overdue=overdueDays(loan),left=daysLeft(loan);
+ const overdue=overdueDays(loan);
+ const left=daysLeft(loan);
+
  switch(key){
-  case "interest":return {label:"Interest",value:money(loan.interest)};
-  case "total":return {label:"Total amount",value:money(totalAmount(loan)),note:"Amount + interest + overdue fine"};
-  case "amount":return {label:"Amount",value:money(loan.amount)};
-  case "taken":return {label:"Taken on",value:loan.borrowed};
-  case "return":return {label:"Return on",value:loan.return};
-  case "fine":return {label:"Overdue fine",value:money(overdueFine(loan)),note:overdue>0?money(loan.overdueFee)+" × "+overdue+" overdue days":"No overdue fine at present"};
-  case "days":return {label:"Days left",value:left>0?left+" days":"Due date passed",note:left>0?"Remaining until the return date":overdue+" overdue days"};
+  case "interest":
+   return {label:"Interest",value:money(loan.interest)};
+  case "total":
+   return {label:"Total amount",value:money(totalAmount(loan)),note:"Amount + interest + overdue fine"};
+  case "amount":
+   return {label:"Amount",value:money(loan.amount)};
+  case "taken":
+   return {label:"Taken on",value:loan.borrowed};
+  case "return":
+   return {label:"Return on",value:loan.return};
+  case "fine":
+   return {
+    label:"Overdue fine",
+    value:money(overdueFine(loan)),
+    note:overdue>0?money(loan.overdueFee)+" × "+overdue+" overdue days":"No overdue fine at present"
+   };
+  case "days":
+   return {
+    label:"Days left",
+    value:left>0?left+" days":"Due date passed",
+    note:left>0?"Remaining until the return date":overdue+" overdue days"
+   };
  }
 }
 
-/* MENU ICONS */
+/* ICONS */
 const ICONS={
  percent:'<svg viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
  sum:'<svg viewBox="0 0 24 24"><path d="M18 5H7l7 7-7 7h11"/></svg>',
@@ -583,33 +747,60 @@ const ICONS={
  gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M2 9h20"/></svg>',
  service:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
+
 function menuItem(label,icon,action,locked=false){
- return '<button class="menu-item '+(locked?"locked":"")+'" '+(locked?"disabled":"")+' onclick="'+action+'"><span class="mi-icon">'+(ICONS[icon]||ICONS.service)+'</span><span class="mi-text">'+escapeHTML(label)+'</span><span class="mi-arrow">'+(locked?"🔒":"›")+'</span></button>';
+ return '<button class="menu-item '+(locked?"locked":"")+'" '+(locked?"disabled":"")+' onclick="'+action+'">'+
+ '<span class="mi-icon">'+(ICONS[icon]||ICONS.service)+'</span>'+
+ '<span class="mi-text">'+escapeHTML(label)+'</span>'+
+ '<span class="mi-arrow">'+(locked?"🔒":"›")+'</span></button>';
 }
+
+/* MENU */
 function openMenu(){
  if(!loggedIn)return;
+
  let html="";
+
  if(hasOffer()){
   html+='<div class="menu-heading">Offers</div>';
   html+=menuItem("Special offer","gift","selectOfferFromMenu()");
  }
+
  html+='<div class="menu-heading">Amount details</div>';
- DETAIL_OPTIONS.forEach(x=>html+=menuItem(x.label,x.icon,"selectDetailFromMenu('"+x.key+"')"));
+ DETAIL_OPTIONS.forEach(x=>{
+  html+=menuItem(x.label,x.icon,"selectDetailFromMenu('"+x.key+"')");
+ });
+
  html+='<div class="menu-heading">Services</div>';
  html+=menuItem("Take money","wallet","startTakeMoney()");
+
  Object.keys(account.access).forEach(name=>{
   html+=menuItem(name,"service","selectServiceFromMenu('"+name+"')",account.access[name]!==true);
  });
+
  html+=menuItem("Report an issue","service","reportIssue()");
  html+=menuItem("Settings","service","openSettings()");
- $("menuContent").innerHTML=html;$("menuBackdrop").classList.remove("hidden");
+
+ $("menuContent").innerHTML=html;
+ $("menuBackdrop").classList.remove("hidden");
 }
+
 function closeMenu(){$("menuBackdrop").classList.add("hidden")}
+
+function backdropClose(e){
+ if(e.target.id==="menuBackdrop")closeMenu();
+}
+
 function reportIssue(){
  closeMenu();
- if(!ISSUE_FORM_URL||ISSUE_FORM_URL.includes("YOUR_")){toast("Add your issue Google Form URL in ISSUE_FORM_URL");return}
+
+ if(!ISSUE_FORM_URL||ISSUE_FORM_URL.includes("YOUR_")){
+  toast("Add your issue Google Form URL");
+  return;
+ }
  window.open(ISSUE_FORM_URL,"_blank","noopener");
 }
+
 function openSettings(){
  $("menuContent").innerHTML=`
   <div class="menu-heading">Settings</div>
@@ -620,264 +811,359 @@ function openSettings(){
     <button class="theme-choice" onclick="setTheme('light')">Light</button>
     <button class="theme-choice" onclick="setTheme('system')">System</button>
    </div>
-   <div class="color-row"><div style="flex:1"><div class="setting-label">Main color</div><div style="font-size:12px">Choose your accent color</div></div>
-    <input id="mainColorPicker" type="color" value="${localStorage.getItem('vsl_main_color_'+account.displayName)||'#3478f6'}" oninput="setMainColor(this.value)">
+   <div class="color-row">
+    <div style="flex:1">
+     <div class="setting-label">Main color</div>
+     <div style="font-size:12px">Choose your accent color</div>
+    </div>
+    <input id="mainColorPicker" type="color"
+     value="${localStorage.getItem('vsl_main_color_'+account.displayName)||'#3478f6'}"
+     oninput="setMainColor(this.value)">
    </div>
   </div>
-  <button class="menu-item" onclick="openMenu()"><span class="mi-icon">${ICONS.service}</span><span class="mi-text">Back to menu</span><span class="mi-arrow">‹</span></button>`;
+  <button class="menu-item" onclick="openMenu()">
+   <span class="mi-icon">${ICONS.service}</span>
+   <span class="mi-text">Back to menu</span>
+   <span class="mi-arrow">‹</span>
+  </button>`;
 }
-function setTheme(theme){localStorage.setItem("vsl_theme_"+account.displayName,theme);applyPreferences();openSettings()}
-function setMainColor(color){document.documentElement.style.setProperty("--blue",color);localStorage.setItem("vsl_main_color_"+account.displayName,color)}
+
+function setTheme(theme){
+ localStorage.setItem("vsl_theme_"+account.displayName,theme);
+ applyPreferences();
+ openSettings();
+}
+
+function setMainColor(color){
+ document.documentElement.style.setProperty("--blue",color);
+ localStorage.setItem("vsl_main_color_"+account.displayName,color);
+}
+
 function applyPreferences(){
  const theme=localStorage.getItem("vsl_theme_"+account.displayName)||"dark";
- document.body.classList.toggle("light-theme",theme==="light"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: light)").matches));
- document.documentElement.style.setProperty("--blue",localStorage.getItem("vsl_main_color_"+account.displayName)||"#3478f6");
-}
-function backdropClose(e){if(e.target.id==="menuBackdrop")closeMenu()}
 
-/* MENU DETAIL SELECTION */
+ document.body.classList.toggle(
+  "light-theme",
+  theme==="light"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: light)").matches)
+ );
+
+ document.documentElement.style.setProperty(
+  "--blue",
+  localStorage.getItem("vsl_main_color_"+account.displayName)||"#3478f6"
+ );
+}
+
+/* DETAIL MENU */
 function selectDetailFromMenu(key){
- if(activeLoanIndex===null){closeMenu();toast("Select an amount first");return}
+ if(activeLoanIndex===null){
+  closeMenu();
+  addBotReply("Select an amount first.");
+  return;
+ }
+
  const option=DETAIL_OPTIONS.find(x=>x.key===key);
  const detail=getDetail(currentLoan(),key);
  const list=conversations["amount"+activeLoanIndex];
+
  list.push({type:"selection",text:option.label});
- list.push({type:"detail",label:detail.label,value:detail.value,note:detail.note||""});
- closeMenu();renderConversation();
+ list.push({
+  type:"detail",
+  label:detail.label,
+  value:detail.value,
+  note:detail.note||""
+ });
+
+ closeMenu();
+ renderConversation();
 }
-function selectOfferFromMenu(){closeMenu();showOffer()}
+
+function selectOfferFromMenu(){
+ closeMenu();
+ showOffer();
+}
 
 /* SERVICE ROUTING */
 function selectServiceFromMenu(name){
  closeMenu();
+
  if(account.access[name]!==true){
-  conversations[conversationKey()].push({type:"selection",text:name});
-  conversations[conversationKey()].push({type:"bot",text:"You don't currently have access to "+name+"."});
-  renderConversation();return;
+  pushMessage(conversationKey(),{type:"selection",text:name});
+  addBotReply("You don't currently have access to "+name+".");
+  return;
  }
 
- /* Delay It: ask for an amount in the chat input */
- if(name==="Delay It"){
-  startDelayIt();return;
- }
+ if(name==="Delay It"){startDelayIt();return}
+ if(name==="Buy Limit"){startBuyLimit();return}
 
- /* Buy Limit: check access and allow an amount above ₹50,000 */
- if(name==="Buy Limit"){
-  startBuyLimit();return;
- }
-
- /* These services open their configured websites when access is enabled */
  if(name==="Pre-Saver"||name==="Tomar Juntos"){
-  openConfiguredService(name);return;
+  openConfiguredService(name);
+  return;
  }
 
- /* Other enabled services */
  const url=SERVICE_URLS[name];
- conversations[conversationKey()].push({type:"selection",text:name});
+ pushMessage(conversationKey(),{type:"selection",text:name});
+
  if(!url||url==="#"){
-  conversations[conversationKey()].push({type:"bot",text:"The "+name+" service link has not been configured yet."});
-  renderConversation();return;
+  addBotReply("The "+name+" service link has not been configured yet.");
+  return;
  }
- conversations[conversationKey()].push({type:"bot",text:"Opening "+name+"."});
- renderConversation();
+
+ addBotReply("Opening "+name+".");
  window.open(url,"_blank","noopener");
 }
 
 /* TAKE MONEY */
 function startTakeMoney(){
  closeMenu();
+
  serviceMode="takeMoneyAmount";
- activeTakeMoneyRate=(account.fixedInterest==="--"||account.fixedInterest===null||account.fixedInterest===undefined||account.fixedInterest==="")
-  ? 25+Math.floor(Math.random()*6) : Number(account.fixedInterest);
- conversations[conversationKey()].push({type:"selection",text:"Take money"});
- addBotReply("Your interest is "+activeTakeMoneyRate+"%. Enter the amount to calculate the interest.");
+
+ activeTakeMoneyRate=
+  (account.fixedInterest==="--"||account.fixedInterest===null||
+   account.fixedInterest===undefined||account.fixedInterest==="")
+   ?25+Math.floor(Math.random()*6)
+   :Number(account.fixedInterest);
+
+ pushMessage(conversationKey(),{type:"selection",text:"Take money"});
+
+ addBotReply(
+  "Your interest is "+activeTakeMoneyRate+"%. Enter the amount to calculate the interest."
+ );
+
  $("messageInput").placeholder="Enter amount in ₹...";
  $("messageInput").focus();
 }
+
 function calculateTakeMoneyInterest(amount){
  const interest=amount*(activeTakeMoneyRate/100);
- conversations[conversationKey()].push({type:"detail",label:"Interest ("+activeTakeMoneyRate+"%)",value:money(interest),note:"For an amount of "+money(amount)});
- conversations[conversationKey()].push({type:"takeMoneyPrompt"});
+
+ pushMessage(conversationKey(),{
+  type:"detail",
+  label:"Interest ("+activeTakeMoneyRate+"%)",
+  value:money(interest),
+  note:"For an amount of "+money(amount)
+ });
+
  renderConversation();
+ addBotPrompt("takeMoneyPrompt");
 }
+
 function confirmTakeMoney(){
  const key=conversationKey();
- conversations[key].push({type:"selection",text:"Yes, take money now"});
+
+ pushMessage(key,{type:"selection",text:"Yes, take money now"});
  renderConversation();
+
  if(!TAKE_MONEY_URL||TAKE_MONEY_URL.includes("YOUR-")){
-  addBotReply("The take money application link has not been configured yet. Add your link in TAKE_MONEY_URL.",key);return;
+  addBotReply("The take money application link has not been configured yet. Add your link in TAKE_MONEY_URL.",key);
+  return;
  }
+
  window.open(TAKE_MONEY_URL,"_blank","noopener");
 }
+
 function declineTakeMoney(){
- const key=conversationKey();conversations[key].push({type:"selection",text:"No"});renderConversation();
+ const key=conversationKey();
+ pushMessage(key,{type:"selection",text:"No"});
+ renderConversation();
  addBotReply("Let me know when you're ready.",key);
 }
 
 /* DELAY IT */
 function startDelayIt(){
  serviceMode="delayAmount";
- conversations[conversationKey()].push({type:"selection",text:"Delay It"});
- conversations[conversationKey()].push({
-  type:"bot",
-  text:"Delay It is available at a 7% fee. Enter the amount you want to delay, and I'll calculate the fee for you."
- });
+
+ pushMessage(conversationKey(),{type:"selection",text:"Delay It"});
+
+ addBotReply(
+  "Delay It is available at a 7% fee. Enter the amount you want to delay, and I'll calculate the fee for you."
+ );
+
  $("messageInput").placeholder="Enter amount in ₹...";
- renderConversation();$("messageInput").focus();
+ $("messageInput").focus();
 }
+
 function calculateDelayFee(amount){
  const fee=amount*(DELAY_IT_RATE/100);
- conversations[conversationKey()].push({
-  type:"detail",label:"Delay It fee ("+DELAY_IT_RATE+"%)",value:money(fee)
+
+ pushMessage(conversationKey(),{
+  type:"detail",
+  label:"Delay It fee ("+DELAY_IT_RATE+"%)",
+  value:money(fee)
  });
+
  renderConversation();
  addBotPrompt("delayItPrompt");
 }
+
 function confirmDelayIt(){
  const key=conversationKey();
- conversations[key].push({type:"selection",text:"Yes, apply for Delay It"});renderConversation();
+
+ pushMessage(key,{type:"selection",text:"Yes, apply for Delay It"});
+ renderConversation();
+
  if(!GOOGLE_SHEET_URL||GOOGLE_SHEET_URL.includes("YOUR_SHEET_ID")){
-  addBotReply("The Delay It application sheet link has not been configured yet. Add your Google Sheet URL in GOOGLE_SHEET_URL.",key);return;
+  addBotReply("The Delay It application sheet link has not been configured yet. Add your Google Sheet URL in GOOGLE_SHEET_URL.",key);
+  return;
  }
+
  window.open(GOOGLE_SHEET_URL,"_blank","noopener");
 }
+
 function declineDelayIt(){
- const key=conversationKey();conversations[key].push({type:"selection",text:"No"});renderConversation();
+ const key=conversationKey();
+ pushMessage(key,{type:"selection",text:"No"});
+ renderConversation();
  addBotReply("Let me know when you're ready.",key);
 }
-
 
 /* BUY LIMIT */
 function startBuyLimit(){
  serviceMode="buyLimitAmount";
- conversations[conversationKey()].push({type:"selection",text:"Buy Limit"});
- conversations[conversationKey()].push({
-  type:"bot",
-  text:"You have access to Buy Limit. You can enter a borrowing amount above ₹50,000."
- });
+
+ pushMessage(conversationKey(),{type:"selection",text:"Buy Limit"});
+
+ addBotReply(
+  "You have access to Buy Limit. You can enter a borrowing amount above ₹50,000."
+ );
+
  $("messageInput").placeholder="Enter borrowing amount...";
- renderConversation();$("messageInput").focus();
-}
-function handleBuyLimitAmount(amount){
- if(account.access["Buy Limit"]!==true){
-  conversations[conversationKey()].push({type:"bot",text:"You don't have access to Buy Limit."});
-  renderConversation();return;
- }
- if(amount<=BUY_LIMIT_MINIMUM){
-  conversations[conversationKey()].push({type:"bot",text:"Enter an amount greater than ₹50,000 to use Buy Limit."});
-  renderConversation();return;
- }
- conversations[conversationKey()].push({
-  type:"detail",label:"Buy Limit amount",value:money(amount),
-  note:"Your account has access to request an amount above ₹50,000."
- });
- conversations[conversationKey()].push({
-  type:"bot",text:"Your Buy Limit access is available. The entered amount is subject to the service's approval and terms."
- });
- renderConversation();
+ $("messageInput").focus();
 }
 
-/* OPEN CONFIGURED SERVICE */
+function handleBuyLimitAmount(amount){
+ if(account.access["Buy Limit"]!==true){
+  addBotReply("You don't have access to Buy Limit.");
+  return;
+ }
+
+ if(amount<=BUY_LIMIT_MINIMUM){
+  addBotReply("Enter an amount greater than ₹50,000 to use Buy Limit.");
+  return;
+ }
+
+ pushMessage(conversationKey(),{
+  type:"detail",
+  label:"Buy Limit amount",
+  value:money(amount),
+  note:"Your account has access to request an amount above ₹50,000."
+ });
+
+ renderConversation();
+
+ addBotReply(
+  "Your Buy Limit access is available. The entered amount is subject to the service's approval and terms."
+ );
+}
+
+/* OPEN SERVICE */
 function openConfiguredService(name){
  if(account.access[name]!==true){
-  conversations[conversationKey()].push({type:"selection",text:name});
-  conversations[conversationKey()].push({type:"bot",text:"You don't currently have access to "+name+"."});
-  renderConversation();return;
+  pushMessage(conversationKey(),{type:"selection",text:name});
+  addBotReply("You don't currently have access to "+name+".");
+  return;
  }
+
  const url=SERVICE_URLS[name];
- conversations[conversationKey()].push({type:"selection",text:name});
+
+ pushMessage(conversationKey(),{type:"selection",text:name});
+
  if(!url||url==="#"||url.includes("YOUR-")){
-  conversations[conversationKey()].push({type:"bot",text:"The "+name+" website link has not been configured yet. Add its URL in SERVICE_URLS."});
-  renderConversation();return;
+  addBotReply("The "+name+" website link has not been configured yet. Add its URL in SERVICE_URLS.");
+  return;
  }
- conversations[conversationKey()].push({type:"bot",text:"Opening "+name+"."});
- renderConversation();
+
+ addBotReply("Opening "+name+".");
  window.open(url,"_blank","noopener");
 }
 
-/* NORMAL CHAT INPUT */
+/* AMOUNT PARSER */
+function parseAmount(text){
+ const cleaned=String(text)
+  .replace(/[₹,\s]/g,"")
+  .replace(/rs\.?/ig,"");
+
+ if(!/^\d+(\.\d{1,2})?$/.test(cleaned))return null;
+ return Number(cleaned);
+}
+
+/* CHAT INPUT */
 function sendMessage(){
  const input=$("messageInput");
  const text=input.value.trim();
+
  if(!text||!loggedIn)return;
 
  const key=conversationKey();
- conversations[key].push({type:"user",text});
+
+ pushMessage(key,{type:"user",text});
  input.value="";
  renderConversation();
 
- /* Handle service-specific amount prompts */
  if(serviceMode==="takeMoneyAmount"){
   const amount=parseAmount(text);
-  if(!amount||amount<=0){addBotReply("Enter a valid amount in rupees.",key);return;}
-  serviceMode=null;input.placeholder="Message...";calculateTakeMoneyInterest(amount);return;
+
+  if(!amount||amount<=0){
+   addBotReply("Enter a valid amount in rupees.",key);
+   return;
+  }
+
+  serviceMode=null;
+  input.placeholder="Message...";
+  calculateTakeMoneyInterest(amount);
+  return;
  }
 
  if(serviceMode==="delayAmount"){
   const amount=parseAmount(text);
+
   if(!amount||amount<=0){
-   conversations[key].push({type:"bot",text:"enter a valid amount in rupees."});
-   renderConversation();return;
+   addBotReply("Enter a valid amount in rupees.",key);
+   return;
   }
+
   serviceMode=null;
   input.placeholder="Message...";
-  calculateDelayFee(amount);return;
+  calculateDelayFee(amount);
+  return;
  }
 
  if(serviceMode==="buyLimitAmount"){
   const amount=parseAmount(text);
+
   if(!amount||amount<=0){
-   conversations[key].push({type:"bot",text:"enter a valid borrowing amount."});
-   renderConversation();return;
+   addBotReply("Enter a valid borrowing amount.",key);
+   return;
   }
+
   serviceMode=null;
   input.placeholder="Message...";
-  handleBuyLimitAmount(amount);return;
+  handleBuyLimitAmount(amount);
+  return;
  }
 
  respondToQuestion(text);
 }
-function parseAmount(text){
- const cleaned=String(text).replace(/[₹,\s]/g,"").replace(/rs\.?/ig,"");
- if(!/^\d+(\.\d{1,2})?$/.test(cleaned))return null;
- return Number(cleaned);
-}
-$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
 
-/* Delayed prompt with the same typing pause as bot replies */
-function addBotPrompt(type,key=conversationKey()){
- const list=conversations[key]||(conversations[key]=[]),token="prompt_"+Date.now()+"_"+Math.random();
- list.push({type:"typing",token});renderConversation();
- setTimeout(()=>{
-  const index=list.findIndex(m=>m.token===token);if(index<0)return;
-  list[index]={type};renderConversation();
- },1000+Math.floor(Math.random()*1001));
-}
+$("messageInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
 
-/* Typing indicator for 1–2 seconds, then typewriter text */
-function addBotReply(text,key=conversationKey()){
- const list=conversations[key]||(conversations[key]=[]),token="typing_"+Date.now()+"_"+Math.random();
- list.push({type:"typing",token});renderConversation();
- setTimeout(()=>{
-  const index=list.findIndex(m=>m.token===token);if(index<0)return;
-  list[index]={type:"bot",text:""};renderConversation();
-  const target=$("conversation").lastElementChild?.querySelector(".bubble");if(!target)return;
-  let i=0;const full=String(text),speed=Math.max(12,Math.min(28,900/Math.max(full.length,1)));
-  const timer=setInterval(()=>{if(!target.isConnected){clearInterval(timer);return;}target.textContent=full.slice(0,++i);$("conversation").scrollTop=$("conversation").scrollHeight;if(i>=full.length)clearInterval(timer);},speed);
- },1000+Math.floor(Math.random()*1001));
-}
 /* NORMAL AMOUNT QUESTIONS */
 function respondToQuestion(text){
  if(selectedSection==="offer"){
-  conversations.offer.push({type:"bot",text:"You can view your offer using the banner above."});
-  renderConversation();return;
- }
- if(activeLoanIndex===null){
-  addBotReply("select an amount above to ask about its details, or open the menu to choose a service.","welcome");
-  renderConversation();return;
+  addBotReply("You can view your offer using the banner above.","offer");
+  return;
  }
 
- const q=text.toLowerCase();let key=null;
+ if(activeLoanIndex===null){
+  addBotReply("Select an amount above to ask about its details, or open the menu to choose a service.","welcome");
+  return;
+ }
+
+ const q=text.toLowerCase();
+ let key=null;
+
  if(q.includes("overdue")||q.includes("fine")||q.includes("late fee"))key="fine";
  else if(q.includes("days left")||q.includes("remaining days")||q.includes("how many days"))key="days";
  else if(q.includes("taken")||q.includes("borrowed on")||q.includes("borrow date")||q.includes("date borrowed"))key="taken";
@@ -887,40 +1173,98 @@ function respondToQuestion(text){
  else if(q.includes("amount")||q.includes("borrowed"))key="amount";
 
  if(key){
-  const d=getDetail(currentLoan(),key);
-  conversations["amount"+activeLoanIndex].push({type:"detail",label:d.label,value:d.value,note:d.note||""});
- }else{
-  conversations["amount"+activeLoanIndex].push({
-   type:"bot",
-   text:"I couldn't identify that detail. You can ask about Interest, Total, Amount, Taken on, Return on, Overdue fine, or Days left."
+  const detail=getDetail(currentLoan(),key);
+
+  pushMessage("amount"+activeLoanIndex,{
+   type:"detail",
+   label:detail.label,
+   value:detail.value,
+   note:detail.note||""
   });
+
+  renderConversation();
+ }else{
+  addBotReply(
+   "I couldn't identify that detail. You can ask about Interest, Total, Amount, Taken on, Return on, Overdue fine, or Days left."
+  );
  }
- renderConversation();
 }
 
 /* SHARE */
 async function shareAmount(){
- if(activeLoanIndex===null){toast("Select an amount first");return}
+ if(activeLoanIndex===null){
+  toast("Select an amount first");
+  return;
+ }
+
  const url=new URL(location.href);
  url.searchParams.set("account",account.displayName);
  url.searchParams.set("amount",activeLoanIndex);
+
  try{
   if(navigator.share){
-   await navigator.share({title:"VSL | "+account.displayName,text:"View my shared VSL account section.",url:url.toString()});
+   await navigator.share({
+    title:"VSL | "+account.displayName,
+    text:"View my shared VSL account section.",
+    url:url.toString()
+   });
   }else if(navigator.clipboard){
-   await navigator.clipboard.writeText(url.toString());toast("Share link copied");
-  }else toast("Sharing is not supported on this browser");
- }catch(e){if(e.name!=="AbortError")toast("Unable to share right now")}
+   await navigator.clipboard.writeText(url.toString());
+   toast("Share link copied");
+  }else{
+   toast("Sharing is not supported on this browser");
+  }
+ }catch(e){
+  if(e.name!=="AbortError")toast("Unable to share right now");
+ }
 }
 
-/* BACK */
+/* TWO-TAP BACK BUTTON */
 function goBack(){
- if(selectedSection!=="welcome"){
-  selectedSection="welcome";activeLoanIndex=null;serviceMode=null;
+ if(!loggedIn)return;
+
+ if(backTapCount===0){
+  backTapCount=1;
+
+  /* Return to the main section */
+  selectedSection="welcome";
+  activeLoanIndex=null;
+  serviceMode=null;
+
   $("messageInput").placeholder="Message...";
-  updatePinned();renderConversation();
- }else toast("You are on the main section");
+
+  updatePinned();
+  renderConversation();
+
+  /* Explicit main section message */
+  toast("You are on the main section.");
+
+  pushMessage("welcome",{
+   type:"bot",
+   text:"You are on the main section."
+  });
+
+  renderConversation();
+
+  return;
+ }
+
+ /* Second tap opens password screen */
+ backTapCount=0;
+ loggedIn=false;
+ serviceMode=null;
+ activeLoanIndex=null;
+ selectedSection="welcome";
+
+ $("passwordInput").value="";
+ $("loginError").textContent="";
+ $("loginScreen").classList.remove("hidden");
+
+ $("conversation").innerHTML='<div class="empty-hint">Sign in to continue.</div>';
+ $("pinnedSections").innerHTML="";
 }
+
+/* INITIAL */
 $("headerName").textContent=account.displayName;
 </script>
 </body>
