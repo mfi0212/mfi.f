@@ -1,30 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#08090d">
 <title>VSL | Tony Montana</title>
 <style>
 :root{
- --bg:#000000;
- --surface:#0a0a0c;
- --surface2:#111114;
- --surface3:#1a1a1f;
- --text:#f5f6fa;
- --muted:#8d93a1;
- --blue:#3478f6;
- --border:rgba(255,255,255,.09);
- --yellow:#f0b84b;
- --glass:rgba(18,18,22,.55);
- --glass-border:rgba(255,255,255,.12);
- --glass-highlight:rgba(255,255,255,.06);
+ --bg:#08090d;--surface:#111319;--surface2:#191c24;--surface3:#222630;
+ --text:#f5f6fa;--muted:#8d93a1;--blue:#3478f6;
+ --border:rgba(255,255,255,.08);--yellow:#f0b84b;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif}
-body{overflow:hidden}
-button,input{font:inherit}
-button{border:0;color:inherit;cursor:pointer}
+body{overflow:hidden}button,input{font:inherit}button{border:0;color:inherit;cursor:pointer}
 #app{height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 .hidden{display:none!important}
 
@@ -38,94 +28,28 @@ button{border:0;color:inherit;cursor:pointer}
 .primary-btn{height:50px;border-radius:15px;background:var(--blue);color:white;font-weight:650;width:100%;margin-top:12px}
 .login-error{font-size:12px;color:#ff626b;margin-top:12px;min-height:16px}
 
-/* ===== Floating Liquid Glass Header ===== */
-.header{
-  position:absolute;
-  top:12px;
-  left:12px;
-  right:12px;
-  height:58px;
-  padding:0 12px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  z-index:8;
-  border-radius:22px;
-  background:var(--glass);
-  backdrop-filter:blur(28px) saturate(180%);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:
-    0 8px 32px rgba(0,0,0,.45),
-    inset 0 1px 0 var(--glass-highlight);
-}
-.icon-btn{
-  width:38px;height:38px;border-radius:50%;
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.08);
-  flex-shrink:0;
-  border:1px solid rgba(255,255,255,.06);
-}
-.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.profile{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surface3);flex-shrink:0}
+/* Header */
+.header{height:66px;flex-shrink:0;padding:0 16px;display:flex;align-items:center;gap:13px;background:rgba(8,9,13,.96);border-bottom:1px solid var(--border);z-index:5}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);flex-shrink:0}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profile{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--surface3);flex-shrink:0}
 .header-info{flex:1;min-width:0}
 .header-name{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.upload-label{cursor:pointer}
-#avatarUpload{display:none}
+.header-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.upload-label{cursor:pointer}#avatarUpload{display:none}
 
-/* Pinned sections – floating glass strip */
-.pinned{
-  position:absolute;
-  top:82px;
-  left:12px;
-  right:12px;
-  z-index:7;
-  flex-shrink:0;
-  padding:10px 4px;
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  border-radius:18px;
-  background:var(--glass);
-  backdrop-filter:blur(22px) saturate(160%);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
-  border:1px solid var(--glass-border);
-  box-shadow:0 6px 24px rgba(0,0,0,.35), inset 0 1px 0 var(--glass-highlight);
-}
+/* Pinned sections */
+.pinned{flex-shrink:0;padding:13px 16px 12px;display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border)}
 .pinned::-webkit-scrollbar{display:none}
-.pin{
-  flex-shrink:0;min-width:94px;
-  padding:10px 13px;
-  border:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.05);
-  border-radius:14px;
-  text-align:left;
-}
-.pin.active{
-  border-color:var(--blue);
-  background:rgba(52,120,246,.18);
-}
-.pin-label{font-size:12px;font-weight:650}
-.pin-value{font-size:11px;color:var(--muted);margin-top:4px}
-.offer-pin{border-color:rgba(255,190,75,.28);background:rgba(255,190,75,.08)}
+.pin{flex-shrink:0;min-width:94px;padding:11px 13px;border:1px solid var(--border);background:var(--surface);border-radius:15px;text-align:left}
+.pin.active{border-color:var(--blue);background:rgba(52,120,246,.13)}
+.pin-label{font-size:12px;font-weight:650}.pin-value{font-size:11px;color:var(--muted);margin-top:5px}
+.offer-pin{border-color:rgba(255,190,75,.25);background:rgba(255,190,75,.07)}
 .offer-pin.active{border-color:var(--yellow)}
 
-/* Chat – leave space for floating header + pinned + bottom bar */
-#conversation{
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  padding:160px 16px 110px;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  scroll-behavior:smooth;
-}
-.message-row{display:flex;width:100%}
-.message-row.bot{justify-content:flex-start}
-.message-row.user{justify-content:flex-end}
+/* Chat */
+#conversation{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 18px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.message-row{display:flex;width:100%}.message-row.bot{justify-content:flex-start}.message-row.user{justify-content:flex-end}
 .bubble{max-width:85%;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .bot .bubble{background:var(--surface2);border-bottom-left-radius:6px}
 .user .bubble{background:var(--blue);border-bottom-right-radius:6px;color:white}
@@ -140,103 +64,28 @@ button{border:0;color:inherit;cursor:pointer}
 .offer-card a{display:block;text-decoration:none;text-align:center;padding:14px;color:white;background:var(--blue);font-size:13px;font-weight:650}
 .empty-hint{font-size:12px;color:var(--muted);text-align:center;margin:auto;padding:20px}
 
-/* ===== Floating Liquid Glass Bottom Composer ===== */
-.bottom-wrap{
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:12px 14px calc(14px + env(safe-area-inset-bottom));
-  background:linear-gradient(transparent,rgba(0,0,0,.65) 40%);
-  z-index:8;
-  pointer-events:none;
-}
-.composer{
-  pointer-events:auto;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:8px;
-  min-height:62px;
-  border-radius:28px;
-  background:var(--glass);
-  backdrop-filter:blur(28px) saturate(180%);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:
-    0 10px 40px rgba(0,0,0,.5),
-    0 2px 12px rgba(0,0,0,.3),
-    inset 0 1px 0 var(--glass-highlight);
-}
-.composer-btn{
-  width:42px;height:42px;
-  flex-shrink:0;
-  border-radius:50%;
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.06);
-}
+/* Input bar */
+.bottom-wrap{flex-shrink:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 18%);z-index:6}
+.composer{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--border);background:var(--surface);border-radius:23px;min-height:58px}
+.composer-btn{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:var(--surface2)}
 .composer-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#messageInput{
-  flex:1;min-width:0;
-  background:transparent;border:0;outline:none;
-  color:var(--text);font-size:14px;padding:9px 2px;
-}
+#messageInput{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font-size:14px;padding:9px 2px}
 #messageInput::placeholder{color:var(--muted)}
-.send-btn{background:var(--blue)!important;border-color:transparent!important}
-.send-btn svg{stroke:white}
+.send-btn{background:var(--blue);color:white}.send-btn svg{stroke:white}
 
 /* Menu */
-.sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:10;display:flex;align-items:flex-end}
-.menu-sheet{
-  width:100%;max-height:82%;overflow-y:auto;
-  background:rgba(12,12,16,.92);
-  backdrop-filter:blur(40px) saturate(180%);
-  -webkit-backdrop-filter:blur(40px) saturate(180%);
-  border:1px solid var(--glass-border);
-  border-radius:28px 28px 0 0;
-  padding:12px 17px calc(22px + env(safe-area-inset-bottom));
-  box-shadow:0 -8px 40px rgba(0,0,0,.5);
-}
-.sheet-handle{width:38px;height:4px;border-radius:5px;background:rgba(255,255,255,.25);margin:0 auto 18px}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.58);z-index:10;display:flex;align-items:flex-end}
+.menu-sheet{width:100%;max-height:82%;overflow-y:auto;background:#14161d;border:1px solid var(--border);border-radius:25px 25px 0 0;padding:12px 17px calc(22px + env(safe-area-inset-bottom))}
+.sheet-handle{width:38px;height:4px;border-radius:5px;background:#555b68;margin:0 auto 18px}
 .menu-heading{font-size:12px;font-weight:700;color:var(--muted);margin:18px 3px 9px;text-transform:uppercase;letter-spacing:.7px}
 .menu-item{display:flex;align-items:center;gap:13px;width:100%;min-height:49px;padding:9px 11px;border-radius:13px;background:transparent;text-align:left}
-.menu-item:active{background:rgba(255,255,255,.06)}
-.mi-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.07);color:var(--blue)}
+.menu-item:active{background:var(--surface3)}
+.mi-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--surface3);color:var(--blue)}
 .mi-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mi-text{flex:1;font-size:13px;font-weight:550}
-.mi-arrow{color:var(--muted);font-size:17px}
-.menu-item.locked{opacity:.38}
-.menu-item.locked .mi-arrow{font-size:13px}
-#toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(30,30,36,.95);backdrop-filter:blur(16px);color:white;padding:10px 16px;border-radius:13px;font-size:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;border:1px solid var(--glass-border)}
+.mi-text{flex:1;font-size:13px;font-weight:550}.mi-arrow{color:var(--muted);font-size:17px}
+.menu-item.locked{opacity:.38}.menu-item.locked .mi-arrow{font-size:13px}
+#toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#272b35;color:white;padding:10px 16px;border-radius:13px;font-size:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}
-
-.settings-panel{padding:12px 11px 16px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:17px;margin:8px 0}
-.setting-label{font-size:12px;color:var(--muted);margin:5px 0 10px}
-.theme-options{display:flex;gap:8px;flex-wrap:wrap}
-.theme-choice{padding:9px 13px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12px;border:1px solid var(--border)}
-.color-row{display:flex;align-items:center;gap:10px;margin-top:14px}
-#mainColorPicker{width:42px;height:34px;border:0;background:transparent;padding:0}
-.typing-bubble{display:flex;align-items:center;gap:5px;min-width:56px}
-.typing-bubble i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typingPulse .9s infinite ease-in-out}
-.typing-bubble i:nth-child(2){animation-delay:.14s}
-.typing-bubble i:nth-child(3){animation-delay:.28s}
-@keyframes typingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.delay-actions{display:flex;gap:9px;margin-top:13px}
-.delay-actions button{flex:1;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:650}
-.delay-yes{background:var(--blue);color:white}
-.delay-no{background:rgba(255,255,255,.08);color:var(--text)}
-
-/* Light theme override (kept for compatibility) */
-body.light-theme{
-  --bg:#f3f4f7;--surface:#fff;--surface2:#e9ebf0;--surface3:#dfe2e9;
-  --text:#151821;--muted:#687080;--border:rgba(0,0,0,.09);
-  --glass:rgba(255,255,255,.72);--glass-border:rgba(0,0,0,.08);--glass-highlight:rgba(255,255,255,.5);
-}
-body.light-theme .header,
-body.light-theme .pinned,
-body.light-theme .composer{box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.6)}
-body.light-theme .menu-sheet{background:rgba(255,255,255,.92)}
 </style>
 </head>
 <body>
@@ -247,7 +96,7 @@ body.light-theme .menu-sheet{background:rgba(255,255,255,.92)}
    <div class="login-logo">V</div>
    <div class="login-title">Welcome back</div>
    <div class="login-sub">Sign in to view your VSL account</div>
-   <input id="passwordInput" class="login-input" type="text" placeholder="Enter password">
+   <input id="passwordInput" class="login-input" type="password" placeholder="Enter password">
    <button class="primary-btn" onclick="login()">Continue</button>
    <div id="loginError" class="login-error"></div>
   </div>
@@ -298,6 +147,8 @@ const ACCOUNTS={
   premiumType:"Premium+",
   fixedInterest:20,
   customui:"yes",
+  showBottomNav:"yes",
+  bottomNavItems:["amounts","borrow","settings","search"],
   showCustomContent:"yes",
   customContent:{
    type:"image",
@@ -322,44 +173,10 @@ const ACCOUNTS={
    "BsRora-Atdo":false,
    "STL":false
   }
- },
- "Deepak Tallapudi":{
-  password:"Deepak@1",
-  displayName:"Deepak Tallapudi",
-  premiumType:"Premium",
-  fixedInterest:0,
-  customui:"no",
-  showCustomContent:"no",
-  customContent:{
-   type:"image",
-   value:"https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
-   url:"https://mfi0212.github.io/mfi.f/special.offer/program.x"
-  },
-  showSpecialNotice:"no",
-  specialNoticeText:"Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈. Tap the banner below to open and view your offer.",
-  loans:[
-    { amount: 8000, interest: 2480, borrowed: "22-11-2026", return: "22-01-2027", overdueFee: 50 },
-          { amount: 15000, interest: 2700, borrowed: "24-12-2026", return: "24-01-2027", overdueFee: 50 },
-  ],
-  access:{
-   "Delay It":true,
-   "Split Pay":true,
-   "Buy Limit":true,
-   "Pre-Saver":false,
-   "Lendlink-Mid":false,
-   "Mining bot":false,
-   "BotPay":false,
-   "Tomar Juntos":false,
-   "BsRora-Atdo":false,
-   "STL":false
-  }
  }
 };
 
 /* Put your actual URLs here */
-const GOOGLE_SHEET_URL="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit";
-const ISSUE_FORM_URL="https://forms.gle/YOUR_ISSUE_FORM";
-const TAKE_MONEY_URL="https://YOUR-TAKE-MONEY-APPLICATION-LINK.com";
 const SERVICE_URLS={
  "Delay It":"#",
  "Split Pay":"#",
@@ -382,8 +199,8 @@ let selectedSection="welcome";
 let activeLoanIndex=null;
 let conversations={};
 let loggedIn=false;
-let serviceMode=null; // delayAmount, buyLimitAmount, or takeMoneyAmount
-let activeTakeMoneyRate=null;
+let backClickStage=0; // first click: main section, second click: password screen
+let serviceMode=null; // delayAmount or buyLimitAmount
 
 const $=id=>document.getElementById(id);
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
@@ -419,42 +236,21 @@ function toast(message){
  $("toast").textContent=message;$("toast").classList.add("show");
  setTimeout(()=>$("toast").classList.remove("show"),2100);
 }
-function login() {
-  const entered = $("passwordInput").value.trim();
-  let matched = null;
 
-  for (const key in ACCOUNTS) {
-    if (ACCOUNTS[key].password === entered) {
-      matched = ACCOUNTS[key];
-      break;
-    }
-  }
-
-  if (!matched) {
-    $("loginError").textContent = "Incorrect password. try again.";
-    return;
-  }
-
-  account = matched;          // switch to the correct account
-  loggedIn = true;
-  $("loginScreen").classList.add("hidden");
-  applyPreferences();
-  $("headerName").textContent = account.displayName;
-  $("profileImage").src = localStorage.getItem("vsl_avatar_" + account.displayName) || "";
-
-  conversations = {
-    welcome: [{ type: "bot", text: "Welcome " + account.displayName + " 👋" }],
-    offer: []
-  };
-  account.loans.forEach((_, i) => conversations["amount" + i] = []);
-  buildPinned();
-
-  const shared = new URLSearchParams(location.search).get("amount");
-  if (shared !== null && account.loans[Number(shared)]) {
-    selectAmount(Number(shared));
-  } else {
-    renderConversation();
-  }
+/* LOGIN */
+function login(){
+ if($("passwordInput").value!==account.password){
+  $("loginError").textContent="Incorrect password. Please try again.";return;
+ }
+ loggedIn=true;backClickStage=0;$("loginScreen").classList.add("hidden");
+ $("headerName").textContent=account.displayName;
+ $("profileImage").src=localStorage.getItem("vsl_avatar_"+account.displayName)||"";
+ conversations={welcome:[{type:"bot",text:"Welcome "+account.displayName+" 👋"}],offer:[]};
+ account.loans.forEach((_,i)=>conversations["amount"+i]=[]);
+ buildPinned();
+ const shared=new URLSearchParams(location.search).get("amount");
+ if(shared!==null&&account.loans[Number(shared)])selectAmount(Number(shared));
+ else renderConversation();
 }
 $("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 
@@ -507,13 +303,6 @@ function renderConversation(){
  if(!messages.length){box.innerHTML='<div class="empty-hint">Send a message to get started.</div>';return}
 
  messages.forEach(m=>{
-  if(m.type==="typing"){const row=document.createElement("div");row.className="message-row bot";row.innerHTML='<div class="bubble typing-bubble"><i></i><i></i><i></i></div>';box.appendChild(row);return;}
-  if(m.type==="takeMoneyPrompt" || m.type==="delayItPrompt"){
-   const isDelay=m.type==="delayItPrompt";
-   const row=document.createElement("div");row.className="message-row bot";
-   row.innerHTML='<div class="bubble">'+(isDelay?'Would you like to apply for Delay It now?':'Would you like to take money now?')+'<div class="delay-actions"><button class="delay-yes" onclick="'+(isDelay?'confirmDelayIt()':'confirmTakeMoney()')+'">Yes</button><button class="delay-no" onclick="'+(isDelay?'declineDelayIt()':'declineTakeMoney()')+'">No</button></div></div>';
-   box.appendChild(row);return;
-  }
   if(m.type==="detail"){
    const row=document.createElement("div");row.className="message-row bot";
    row.innerHTML='<div class="detail-card"><div class="detail-title">'+escapeHTML(m.label)+'</div><div class="detail-value">'+escapeHTML(m.value)+'</div>'+(m.note?'<div class="detail-note">'+escapeHTML(m.note)+'</div>':'')+'</div>';
@@ -596,43 +385,12 @@ function openMenu(){
  html+='<div class="menu-heading">Amount details</div>';
  DETAIL_OPTIONS.forEach(x=>html+=menuItem(x.label,x.icon,"selectDetailFromMenu('"+x.key+"')"));
  html+='<div class="menu-heading">Services</div>';
- html+=menuItem("Take money","wallet","startTakeMoney()");
  Object.keys(account.access).forEach(name=>{
   html+=menuItem(name,"service","selectServiceFromMenu('"+name+"')",account.access[name]!==true);
  });
- html+=menuItem("Report an issue","service","reportIssue()");
- html+=menuItem("Settings","service","openSettings()");
  $("menuContent").innerHTML=html;$("menuBackdrop").classList.remove("hidden");
 }
 function closeMenu(){$("menuBackdrop").classList.add("hidden")}
-function reportIssue(){
- closeMenu();
- if(!ISSUE_FORM_URL||ISSUE_FORM_URL.includes("YOUR_")){toast("Add your issue Google Form URL in ISSUE_FORM_URL");return}
- window.open(ISSUE_FORM_URL,"_blank","noopener");
-}
-function openSettings(){
- $("menuContent").innerHTML=`
-  <div class="menu-heading">Settings</div>
-  <div class="settings-panel">
-   <div class="setting-label">Appearance</div>
-   <div class="theme-options">
-    <button class="theme-choice" onclick="setTheme('dark')">Dark</button>
-    <button class="theme-choice" onclick="setTheme('light')">Light</button>
-    <button class="theme-choice" onclick="setTheme('system')">System</button>
-   </div>
-   <div class="color-row"><div style="flex:1"><div class="setting-label">Main color</div><div style="font-size:12px">Choose your accent color</div></div>
-    <input id="mainColorPicker" type="color" value="${localStorage.getItem('vsl_main_color_'+account.displayName)||'#3478f6'}" oninput="setMainColor(this.value)">
-   </div>
-  </div>
-  <button class="menu-item" onclick="openMenu()"><span class="mi-icon">${ICONS.service}</span><span class="mi-text">Back to menu</span><span class="mi-arrow">‹</span></button>`;
-}
-function setTheme(theme){localStorage.setItem("vsl_theme_"+account.displayName,theme);applyPreferences();openSettings()}
-function setMainColor(color){document.documentElement.style.setProperty("--blue",color);localStorage.setItem("vsl_main_color_"+account.displayName,color)}
-function applyPreferences(){
- const theme=localStorage.getItem("vsl_theme_"+account.displayName)||"dark";
- document.body.classList.toggle("light-theme",theme==="light"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: light)").matches));
- document.documentElement.style.setProperty("--blue",localStorage.getItem("vsl_main_color_"+account.displayName)||"#3478f6");
-}
 function backdropClose(e){if(e.target.id==="menuBackdrop")closeMenu()}
 
 /* MENU DETAIL SELECTION */
@@ -683,37 +441,6 @@ function selectServiceFromMenu(name){
  window.open(url,"_blank","noopener");
 }
 
-/* TAKE MONEY */
-function startTakeMoney(){
- closeMenu();
- serviceMode="takeMoneyAmount";
- activeTakeMoneyRate=(account.fixedInterest==="--"||account.fixedInterest===null||account.fixedInterest===undefined||account.fixedInterest==="")
-  ? 25+Math.floor(Math.random()*6) : Number(account.fixedInterest);
- conversations[conversationKey()].push({type:"selection",text:"Take money"});
- addBotReply("Your interest is "+activeTakeMoneyRate+"%. Enter the amount to calculate the interest.");
- $("messageInput").placeholder="Enter amount in ₹...";
- $("messageInput").focus();
-}
-function calculateTakeMoneyInterest(amount){
- const interest=amount*(activeTakeMoneyRate/100);
- conversations[conversationKey()].push({type:"detail",label:"Interest ("+activeTakeMoneyRate+"%)",value:money(interest),note:"For an amount of "+money(amount)});
- conversations[conversationKey()].push({type:"takeMoneyPrompt"});
- renderConversation();
-}
-function confirmTakeMoney(){
- const key=conversationKey();
- conversations[key].push({type:"selection",text:"Yes, take money now"});
- renderConversation();
- if(!TAKE_MONEY_URL||TAKE_MONEY_URL.includes("YOUR-")){
-  addBotReply("The take money application link has not been configured yet. Add your link in TAKE_MONEY_URL.",key);return;
- }
- window.open(TAKE_MONEY_URL,"_blank","noopener");
-}
-function declineTakeMoney(){
- const key=conversationKey();conversations[key].push({type:"selection",text:"No"});renderConversation();
- addBotReply("Let me know when you're ready.",key);
-}
-
 /* DELAY IT */
 function startDelayIt(){
  serviceMode="delayAmount";
@@ -728,24 +455,14 @@ function startDelayIt(){
 function calculateDelayFee(amount){
  const fee=amount*(DELAY_IT_RATE/100);
  conversations[conversationKey()].push({
-  type:"detail",label:"Delay It fee ("+DELAY_IT_RATE+"%)",value:money(fee)
+  type:"detail",label:"Delay It fee ("+DELAY_IT_RATE+"%)",value:money(fee),
+  note:"Calculation: "+money(amount)+" × "+DELAY_IT_RATE+"%"
+ });
+ conversations[conversationKey()].push({
+  type:"bot",text:"The total including this fee would be "+money(amount+fee)+"."
  });
  renderConversation();
- addBotPrompt("delayItPrompt");
 }
-function confirmDelayIt(){
- const key=conversationKey();
- conversations[key].push({type:"selection",text:"Yes, apply for Delay It"});renderConversation();
- if(!GOOGLE_SHEET_URL||GOOGLE_SHEET_URL.includes("YOUR_SHEET_ID")){
-  addBotReply("The Delay It application sheet link has not been configured yet. Add your Google Sheet URL in GOOGLE_SHEET_URL.",key);return;
- }
- window.open(GOOGLE_SHEET_URL,"_blank","noopener");
-}
-function declineDelayIt(){
- const key=conversationKey();conversations[key].push({type:"selection",text:"No"});renderConversation();
- addBotReply("Let me know when you're ready.",key);
-}
-
 
 /* BUY LIMIT */
 function startBuyLimit(){
@@ -807,16 +524,10 @@ function sendMessage(){
  renderConversation();
 
  /* Handle service-specific amount prompts */
- if(serviceMode==="takeMoneyAmount"){
-  const amount=parseAmount(text);
-  if(!amount||amount<=0){addBotReply("Enter a valid amount in rupees.",key);return;}
-  serviceMode=null;input.placeholder="Message...";calculateTakeMoneyInterest(amount);return;
- }
-
  if(serviceMode==="delayAmount"){
   const amount=parseAmount(text);
   if(!amount||amount<=0){
-   conversations[key].push({type:"bot",text:"enter a valid amount in rupees."});
+   conversations[key].push({type:"bot",text:"Please enter a valid amount in rupees."});
    renderConversation();return;
   }
   serviceMode=null;
@@ -827,7 +538,7 @@ function sendMessage(){
  if(serviceMode==="buyLimitAmount"){
   const amount=parseAmount(text);
   if(!amount||amount<=0){
-   conversations[key].push({type:"bot",text:"enter a valid borrowing amount."});
+   conversations[key].push({type:"bot",text:"Please enter a valid borrowing amount."});
    renderConversation();return;
   }
   serviceMode=null;
@@ -844,28 +555,6 @@ function parseAmount(text){
 }
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
 
-/* Delayed prompt with the same typing pause as bot replies */
-function addBotPrompt(type,key=conversationKey()){
- const list=conversations[key]||(conversations[key]=[]),token="prompt_"+Date.now()+"_"+Math.random();
- list.push({type:"typing",token});renderConversation();
- setTimeout(()=>{
-  const index=list.findIndex(m=>m.token===token);if(index<0)return;
-  list[index]={type};renderConversation();
- },1000+Math.floor(Math.random()*1001));
-}
-
-/* Typing indicator for 1–2 seconds, then typewriter text */
-function addBotReply(text,key=conversationKey()){
- const list=conversations[key]||(conversations[key]=[]),token="typing_"+Date.now()+"_"+Math.random();
- list.push({type:"typing",token});renderConversation();
- setTimeout(()=>{
-  const index=list.findIndex(m=>m.token===token);if(index<0)return;
-  list[index]={type:"bot",text:""};renderConversation();
-  const target=$("conversation").lastElementChild?.querySelector(".bubble");if(!target)return;
-  let i=0;const full=String(text),speed=Math.max(12,Math.min(28,900/Math.max(full.length,1)));
-  const timer=setInterval(()=>{if(!target.isConnected){clearInterval(timer);return;}target.textContent=full.slice(0,++i);$("conversation").scrollTop=$("conversation").scrollHeight;if(i>=full.length)clearInterval(timer);},speed);
- },1000+Math.floor(Math.random()*1001));
-}
 /* NORMAL AMOUNT QUESTIONS */
 function respondToQuestion(text){
  if(selectedSection==="offer"){
@@ -873,7 +562,7 @@ function respondToQuestion(text){
   renderConversation();return;
  }
  if(activeLoanIndex===null){
-  addBotReply("select an amount above to ask about its details, or open the menu to choose a service.","welcome");
+  conversations.welcome.push({type:"bot",text:"Please select an amount above to ask about its details, or open the menu to choose a service."});
   renderConversation();return;
  }
 
@@ -915,11 +604,27 @@ async function shareAmount(){
 
 /* BACK */
 function goBack(){
- if(selectedSection!=="welcome"){
-  selectedSection="welcome";activeLoanIndex=null;serviceMode=null;
+ // First click: return to the main conversation and show a confirmation.
+ if(backClickStage===0){
+  backClickStage=1;
+  selectedSection="welcome";
+  activeLoanIndex=null;
+  serviceMode=null;
   $("messageInput").placeholder="Message...";
-  updatePinned();renderConversation();
- }else toast("You are on the main section");
+  conversations.welcome=conversations.welcome||[];
+  conversations.welcome.push({type:"bot",text:"You are on main section."});
+  updatePinned();
+  renderConversation();
+  return;
+ }
+
+ // Second click: return to the password/login screen.
+ backClickStage=0;
+ loggedIn=false;
+ closeMenu();
+ $("loginError").textContent="";
+ $("passwordInput").value="";
+ $("loginScreen").classList.remove("hidden");
 }
 $("headerName").textContent=account.displayName;
 </script>
