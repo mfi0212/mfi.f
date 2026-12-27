@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#000000">
-<title>VSL | Tony Montana</title>
+   <title>BS&MFI | Web Version V</title>
+    <link rel="icon" href="mfi.logo.png" />
  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
 * {
@@ -74,6 +75,7 @@ button{border:0;color:inherit;cursor:pointer}
     align-items: center;
     gap: 12px;
     z-index: 8;
+    justify-content: space-between;
 }
 .icon-btn{
     width: 45px;
@@ -101,11 +103,14 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
     justify-content: center;
     align-items: center;
     flex-direction: column;
-box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
-    height: 45px;}
+    height: 45px;
+    width: 100%;
+    max-width: 160px;
+  }
 .header-name{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .upload-label{cursor: pointer;
@@ -429,7 +434,7 @@ body.light-theme .menu-sheet{background:rgba(255,255,255,.95)}
   <div class="header-sub" id="headerSub">Account type</div>
  </div>
  <label class="upload-label" for="avatarUpload">
-  <img id="profileImage" class="profile" alt="Profile picture">
+  <img id="profileImage" class="profile" alt="Profile picture" src="">
  </label>
  <input id="avatarUpload" type="file" accept="image/*">
 </header>
