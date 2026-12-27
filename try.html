@@ -11,12 +11,18 @@
 * {
 	font-family: 'Inter', system-ui, -apple-system, sans-serif;}
 :root{
- --bg:#000;--surface:#1b1b1b;--surface2:#111114;--surface3:#1a1a1f;
- --text:#f5f6fa;--muted:#ffffff69;--blue:#3478f6;
- --border:rgba(255,255,255,.09);--yellow:#f0b84b;
- --glass:#ababab33;
- --glass-border:rgba(255,255,255,.12);
- --glass-highlight:rgba(255,255,255,.06);
+    --bg: #000;
+    --surface: #1b1b1b;
+    --surface2: #111114;
+    --surface3: #1a1a1f;
+    --text: #f5f6fa;
+    --muted: #ffffff69;
+    --blue: blue;
+    --border: rgba(255, 255, 255, .09);
+    --yellow: #f0b84b;
+    --glass: #ababab33;
+    --glass-border: rgba(255, 255, 255, .12);
+    --glass-highlight: rgba(255, 255, 255, .06);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);}
@@ -46,7 +52,7 @@ button{border:0;color:inherit;cursor:pointer}
     background: var(--surface);
     color: var(--text);
     padding: 0 16px;
-    outline: none;
+    outline: none;font-size: 17px;
     text-align: center;}
 .primary-btn{height: 50px;
     background: var(--blue);
@@ -66,6 +72,7 @@ button{border:0;color:inherit;cursor:pointer}
     display: flex;
     align-items: center;
     gap: 12px;
+    justify-content: space-between;
     z-index: 8;
 }
 .icon-btn{
@@ -87,7 +94,7 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
     object-fit: cover;
     background: var(--surface3);
     flex-shrink: 0;}
-.header-info{flex: 1;
+.header-info{
     min-width: 0;
     text-align: center;
     display: flex;
@@ -180,7 +187,7 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
     line-height: 1.5;
     overflow-wrap: anywhere;
     font-weight: 500;}
-.bot .bubble{background:color-mix(in srgb, var(--blue) 10%, var(--surface2));border-bottom-left-radius:0px}
+.bot .bubble{background:var(--surface2);border-bottom-left-radius:0px}
 .bot .bubble:before {
   content: "";
   position: absolute;
@@ -189,8 +196,7 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
   left: -7px;
   height: 20px;
   width: 20px;
-      background: 
-color-mix(in srgb, var(--blue) 16%, var(--surface2));
+  background: var(--surface2);
   border-bottom-right-radius: 15px;
 }
 .bot .bubble:after {
