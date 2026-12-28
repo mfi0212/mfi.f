@@ -411,16 +411,44 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
 .send-btn svg{stroke:white}
 
 /* MENU */
-.sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:10;display:flex;align-items:flex-end}
-.menu-sheet{width:100%;max-height:82%;overflow-y:auto;background:rgba(12,12,16,.94);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--glass-border);border-radius:28px 28px 0 0;padding:12px 17px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.5)}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:1000;display:flex;align-items:flex-end}
+.menu-sheet{width: 100%;
+    max-height: 75%;
+    overflow-y: auto;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    scrollbar-width: none;
+    padding: 10px;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    text-align: center;}
 .sheet-handle{width:38px;height:4px;border-radius:5px;background:rgba(255,255,255,.25);margin:0 auto 18px}
-.menu-heading{font-size:12px;font-weight:700;color:var(--muted);margin:18px 3px 9px;text-transform:uppercase;letter-spacing:.7px}
-.menu-item{display:flex;align-items:center;gap:13px;width:100%;min-height:49px;padding:9px 11px;border-radius:13px;background:transparent;text-align:left}
-.menu-item:active{background:rgba(255,255,255,.06)}
+.menu-heading{font-size: 16px;
+    font-weight: 600;
+    margin: 18px 3px 9px;
+    padding: 5px 25px;}
+.menu-item{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 5px 15px;
+    border-radius: 99px;
+    background: transparent;
+    text-align: left;
+    margin: 10px 0;
+}
+.menu-item:active{background:rgb(0 0 0)}
 .mi-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.07);color:var(--blue)}
 .mi-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mi-text{flex:1;font-size:13px;font-weight:550}
-.mi-arrow{color:var(--muted);font-size:17px}
+.mi-text{flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    opacity: 80%;}
+.mi-arrow{    color: var(--muted);
+    font-size: 25px;
+    font-weight: 300;}
 .menu-item.locked{opacity:.38}
 .menu-item.locked .mi-arrow{font-size:13px}
 
@@ -565,9 +593,16 @@ const ACCOUNTS={
    {amount:15000,interest:2700,borrowed:"24-12-2026",return:"24-01-2027",overdueFee:50}
   ],
   access:{
-   "Delay It":true,"Split Pay":true,"Buy Limit":true,
-   "Pre-Saver":false,"Lendlink-Mid":false,"Mining bot":false,
-   "BotPay":false,"Tomar Juntos":false,"BsRora-Atdo":false,"STL":false
+   "Delay It":true,
+//    "Split Pay":true,
+   "Buy Limit":true,
+   "Pre-Saver":false,
+//    "Lendlink-Mid":false,
+//    "Mining bot":false,
+   "BotPay":false,
+   "Tomar Juntos":false,
+//    "BsRora-Atdo":false,
+//    "STL":false
   }
  }
 };
@@ -969,13 +1004,13 @@ function showOffer(){
 
 /* DETAILS */
 const DETAIL_OPTIONS=[
- {key:"interest",label:"/interest",icon:"percent"},
- {key:"total",label:"/total",icon:"sum"},
- {key:"amount",label:"/amount",icon:"wallet"},
- {key:"taken",label:"/takenon",icon:"calendar"},
- {key:"return",label:"/return",icon:"calendar"},
+    {key:"taken",label:"/takenon",icon:"calendar"},
+    {key:"return",label:"/return",icon:"calendar"},
+    {key:"days",label:"/daysleft",icon:"hourglass"},
+    {key:"amount",label:"/amount",icon:"wallet"},
+    {key:"interest",label:"/interest",icon:"percent"},
+    {key:"total",label:"/total",icon:"sum"},
  {key:"fine",label:"/overdue",icon:"clock"},
- {key:"days",label:"/daysleft",icon:"hourglass"}
 ];
 
 function getDetail(loan,key){
