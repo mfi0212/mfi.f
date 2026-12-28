@@ -776,7 +776,7 @@ function selectAmount(index){
  activeLoanIndex=index;
  selectedSection="amount";
  serviceMode=null;
- $("messageInput").placeholder="Message...";
+ $("messageInput").placeholder="Message";
  updatePinned();
 
  if(conversations["amount"+index].length===0){
@@ -1237,7 +1237,7 @@ function startTakeMoney(){
   "Your interest is "+activeTakeMoneyRate+"%. Enter the amount to calculate the interest."
  );
 
- $("messageInput").placeholder="Enter amount in ₹...";
+ $("messageInput").placeholder="Enter amount";
  $("messageInput").focus();
 }
 
@@ -1286,7 +1286,7 @@ function startDelayIt(){
   "Delay It is available at a 7% fee. Enter the amount you want to delay, and I'll calculate the fee for you."
  );
 
- $("messageInput").placeholder="Enter amount in ₹...";
+ $("messageInput").placeholder="Enter amount";
  $("messageInput").focus();
 }
 
@@ -1334,7 +1334,7 @@ function startBuyLimit(){
   "You have access to Buy Limit. You can enter a borrowing amount above ₹50,000."
  );
 
- $("messageInput").placeholder="Enter borrowing amount...";
+ $("messageInput").placeholder="Borrowing amount";
  $("messageInput").focus();
 }
 
