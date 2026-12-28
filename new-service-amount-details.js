@@ -39,13 +39,13 @@ const ACCOUNTS={
   premiumType:"Premium",
   fixedInterest:0,
   customui:"no",
-  showCustomContent:"no",
+  showCustomContent:"yes",
   customContent:{
    type:"image",
    value:"https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
    url:"https://mfi0212.github.io/mfi.f/special.offer/program.x"
   },
-  showSpecialNotice:"no",
+  showSpecialNotice:"yes",
   specialNoticeText:"Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈. Tap the banner below to open and view your offer.",
   loans:[
    {amount:8000,interest:2480,borrowed:"22-11-2026",return:"22-01-2027",overdueFee:50},
