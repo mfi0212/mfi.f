@@ -3,8 +3,8 @@ document.addEventListener("gesturestart", e => e.preventDefault());
 const ACCOUNTS={
  "Tony Montana":{
   password:"929",
-  displayName:"Freedom",
-  premiumType:"I don't care",
+  displayName:"⚡🐦‍🔥Freedom",
+  premiumType:"VIP",
   fixedInterest:20,
   customui:"yes",
   showCustomContent:"yes",
