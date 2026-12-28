@@ -21,7 +21,7 @@
     --blue: blue;
     --border: rgba(255, 255, 255, .09);
     --yellow: #f0b84b;
-    --glass: #ababab33;
+    --glass: #1f1f1fba;
     --glass-border: rgba(255, 255, 255, .12);
     --glass-highlight: rgba(255, 255, 255, .06);
 }
@@ -103,7 +103,9 @@ position: absolute;
     border-radius: 99px;
     background: var(--glass);
     flex-shrink: 0;
-    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     display: flex;
     justify-content: center;
@@ -139,7 +141,9 @@ position: absolute;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -150,7 +154,9 @@ position: absolute;
 .header-name{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .upload-label{cursor: pointer;
-box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -173,7 +179,9 @@ position: absolute;
     overflow-x: auto;
     scrollbar-width: none;
     padding: 3px;
-box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -186,7 +194,9 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
     background: transparent;
     width: 100%;    padding: 0 15px;}
 .pin.active{background: var(--blue);
-    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     border-radius: 99px;
     color: white;}
@@ -403,7 +413,9 @@ position: fixed;
     height: 40px;
     flex-shrink: 0;
     border-radius: 50%;
-box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     background: var(--glass);
     display: flex;
@@ -414,7 +426,9 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
 display: flex;
     justify-content: center;
     align-items: center;
-box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -449,7 +463,9 @@ box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset
     backdrop-filter: blur(25px);
     scrollbar-width: none;
     padding: 10px;
-    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    border-top: solid 0.2px #0000002b;
+    border-bottom: solid 0.2px #0000002b;
     text-align: center;
     corner-shape: superellipse(1.5);
     border-radius: 45px;}
