@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#000000">
-   <title>BS&MFI | Web Version V</title>
+   <title>BS&MFI | Web Version S</title>
     <link rel="icon" href="mfi.logo.png" />
  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -21,7 +21,7 @@
     --blue: blue;
     --border: rgba(255, 255, 255, .09);
     --yellow: #f0b84b;
-    --glass: #1f1f1fba;
+    --glass: #ababab33;
     --glass-border: rgba(255, 255, 255, .12);
     --glass-highlight: rgba(255, 255, 255, .06);
 }
@@ -98,33 +98,31 @@ position: absolute;
     -webkit-mask-image: linear-gradient( to bottom, black 0%, black 40%, rgb(0 0 0 / 94%) 65%, transparent 100% );
 }
 .icon-btn{
-   width: 80px;
+   width: 70px;
     height: 45px;
     border-radius: 99px;
     background: var(--glass);
     flex-shrink: 0;
-    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     display: flex;
     justify-content: center;
     align-items: center;
-}.icon-btn svg {
-    margin-left: -3px;
 }
-.icon-btn span {
-    background: var(--text);
-    font-size: 13px;
-    color: var(--bg);
+ .icon-btn span{
+background: var(--text);
     border-radius: 999px;
-    padding: 5px;
-    font-weight: 500;
+    padding: 3px;
     height: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-left: -3px;
+    margin-left: 0px;
+}
+ .icon-btn span svg {
+    fill: var(--bg);
+    width: 20px;
+    height: 20px;
 }
 .icon-btn svg,.composer-btn svg{width: 25px;
     height: 25px;    fill: var(--text);}
@@ -141,9 +139,7 @@ position: absolute;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -154,9 +150,7 @@ position: absolute;
 .header-name{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .upload-label{cursor: pointer;
-box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -179,9 +173,7 @@ position: absolute;
     overflow-x: auto;
     scrollbar-width: none;
     padding: 3px;
-box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -194,9 +186,7 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
     background: transparent;
     width: 100%;    padding: 0 15px;}
 .pin.active{background: var(--blue);
-    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     border-radius: 99px;
     color: white;}
@@ -234,15 +224,14 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
  from{opacity:0;transform:translateY(12px) scale(.97)}
  to{opacity:1;transform:translateY(0) scale(1)}
 }
-.bubble{    max-width: fit-content;
-    padding: 10px 12px;
+.bubble{max-width: fit-content;
+    padding: 10px 15px;
+    border-radius: 20px;
     font-size: 15px;
     line-height: 1.5;
     overflow-wrap: anywhere;
-    font-weight: 500;
-    corner-shape: superellipse(1.8);
-    border-radius: 30px;}
-.bot .bubble{background:color-mix(in srgb, var(--blue) 10%, var(--surface2));border-bottom-left-radius:0px}
+    font-weight: 500;}
+.bot .bubble{background:var(--surface2);}
 .bot .bubble:before {
 content: "";
     position: absolute;
@@ -251,8 +240,7 @@ content: "";
     left: -7px;
     height: 20px;
     width: 20px;
-    background: 
-color-mix(in srgb, var(--blue) 10%, var(--surface2));
+    background: var(--surface2);
     border-bottom-right-radius: 15px;
 }
 .bot .bubble:after {
@@ -267,10 +255,7 @@ color-mix(in srgb, var(--blue) 10%, var(--surface2));
   border-bottom-right-radius: 10px;
 }
 
-.user .bubble{    background: var(--blue);
-    color: white;
-    border-bottom-right-radius: 0px;
-    corner-shape: superellipse(1.1);}
+.user .bubble{background:var(--blue);color:white;}
 
 .user .bubble:before {
 content: "";
@@ -301,35 +286,31 @@ color-mix(in srgb, var(--blue) 19%, var(--surface2));
     text-underline-position: from-font;
     max-width: fit-content;
     padding: 10px 15px;
+    border-radius: 20px;
     font-size: 15px;
     overflow-wrap: anywhere;
-    font-weight: 500;
-    corner-shape: superellipse(1.1);
-    border-radius: 53px;
-    border-bottom-right-radius: 5px;}
+    font-weight: 500;}
 
 .detail-card{
-    width: fit-content;
-    padding: 10px;
+width: fit-content;
+    padding: 15px;
+    border-radius: 20px;
     background: var(--surface2);
     animation: detailEnter .55s cubic-bezier(.16, 1, .3, 1) both;
-    corner-shape: superellipse(1.5);
-    border-radius: 25px;
 }
 @keyframes detailEnter{
  0%{opacity:0;transform:translateY(20px) scale(.94)}
  65%{opacity:1;transform:translateY(-3px) scale(1.01)}
  100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.detail-title{font-size: 15px;
-    color: #ffffff7d;
+.detail-title{font-size: 14px;
     margin-bottom: 7px;
-    border-left: dashed var(--blue);
+    border-left: solid var(--blue);
     padding: 8px 10px;
     background: 
 color-mix(in srgb, var(--blue) 10%, var(--surface2));
-    border-radius: 10px;
-    corner-shape: superellipse(1.5);}
+    border-radius: 5px;
+    font-weight: 600;}
 .detail-value{font-size:24px;font-weight:750;letter-spacing:-.5px;animation:valueReveal .65s .12s cubic-bezier(.16,1,.3,1) both}
 @keyframes valueReveal{
  from{opacity:0;transform:translateY(10px);filter:blur(5px)}
@@ -337,24 +318,18 @@ color-mix(in srgb, var(--blue) 10%, var(--surface2));
 }
 .detail-note{font-size:11px;color:var(--muted);margin-top:8px;animation:messageEnter .5s .2s both}
 
-.offer-card{
-    width: 100%;
+.offer-card{width: 100%;
     max-width: 450px;
+    border-radius: 20px;
     overflow: hidden;
     background: var(--surface2);
     animation: detailEnter .5s both;
-    padding: 10px;
-    corner-shape: superellipse(1.5);
-    border-radius: 30px;
-}
-.offer-card img{ 
-    width: 100%;
+    padding: 10px;}
+.offer-card img{    width: 100%;
     display: block;
     max-height: 300px;
     object-fit: cover;
-    corner-shape: superellipse(1.5);
-    border-radius: 20px 20px 10px 10px;
-}
+    border-radius: 10px;}
 .offer-card a{  
     display: block;
     text-decoration: none;
@@ -364,9 +339,8 @@ color-mix(in srgb, var(--blue) 10%, var(--surface2));
     background: var(--blue);
     font-size: 15px;
     font-weight: 700;
+    border-radius: 10px 10px 15px 15px;
     margin-top: 5px;
-    corner-shape: superellipse(1.5);
-    border-radius: 10px 10px 20px 20px;
 }
 .empty-hint{font-size:12px;color:var(--muted);text-align:center;margin:auto;padding:20px}
 
@@ -413,9 +387,7 @@ position: fixed;
     height: 40px;
     flex-shrink: 0;
     border-radius: 50%;
-box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     background: var(--glass);
     display: flex;
@@ -426,9 +398,7 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
 display: flex;
     justify-content: center;
     align-items: center;
-box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
+box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);
     background: var(--glass);
     border-radius: 99px;
@@ -452,23 +422,21 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
     width: 45px;
     height: 35px;
     border-radius: 99px;}
-.send-btn svg{stroke:white}
+.send-btn svg{width: 35px;
+    height: 35px;}
 
 /* MENU */
 .sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:1000;display:flex;align-items:flex-end}
 .menu-sheet{width: 100%;
     max-height: 75%;
     overflow-y: auto;
-    background: #2d2d2de3;
-    backdrop-filter: blur(25px);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
     scrollbar-width: none;
     padding: 10px;
-    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    border-top: solid 0.2px #0000002b;
-    border-bottom: solid 0.2px #0000002b;
-    text-align: center;
-    corner-shape: superellipse(1.5);
-    border-radius: 45px;}
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    text-align: center;}
 .sheet-handle{width:38px;height:4px;border-radius:5px;background:rgba(255,255,255,.25);margin:0 auto 18px}
 .menu-heading{font-size: 16px;
     font-weight: 600;
@@ -486,16 +454,8 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
     margin: 10px 0;
 }
 .menu-item:active{background:rgb(0 0 0)}
-.mi-icon{width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    background: rgb(0 0 0 / 49%);
-    color: var(--blue);
-    corner-shape: superellipse(1.5);
-    border-radius: 17px;}
-.mi-icon svg{width: 20px;
-    height: 20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mi-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.07);color:var(--blue)}
+.mi-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mi-text{flex: 1;
     font-size: 15px;
     font-weight: 600;
@@ -510,14 +470,7 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
 #toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(30,30,36,.95);backdrop-filter:blur(16px);color:white;padding:10px 16px;border-radius:13px;font-size:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;border:1px solid var(--glass-border)}
 #toast.show{opacity:1}
 
-.settings-panel{
-    padding: 12px 11px 16px;
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid var(--border);
-    margin: 8px 0;
-    corner-shape: superellipse(1.5);
-    border-radius: 35px;
-}
+.settings-panel{padding:12px 11px 16px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:17px;margin:8px 0}
 .setting-label{font-size:12px;color:var(--muted);margin:5px 0 10px}
 .theme-options{display:flex;gap:8px;flex-wrap:wrap}
 .theme-choice{padding:9px 13px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12px;border:1px solid var(--border)}
@@ -527,10 +480,9 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
 .delay-actions{display:flex;gap:9px;margin-top:13px}
 .delay-actions button{flex: 1;
     padding: 10px 14px;
+    border-radius: 999px;
     font-size: 15px;
-    font-weight: 650;
-    corner-shape: superellipse(1.5);
-    border-radius: 999px;}
+    font-weight: 650;}
 .delay-yes{background:var(--blue);color:white}
 .delay-no{background:rgba(255,255,255,.08);color:var(--text)}
 
@@ -540,8 +492,7 @@ body.light-theme{
  --glass:rgba(255,255,255,.8);--glass-border:rgba(0,0,0,.08);
  --glass-highlight:rgba(255,255,255,.5);
 }
-body.light-theme .header,body.light-theme .pinned,body.light-theme .composer{box-shadow:0 8px 32px rgba(0,0,0,.08)}
-body.light-theme .menu-sheet{background:rgba(255,255,255,.95)}
+
 </style>
 </head>
 
@@ -563,7 +514,8 @@ body.light-theme .menu-sheet{background:rgba(255,255,255,.95)}
 <header class="header">
  <button class="icon-btn" onclick="goBack()" aria-label="Back">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg>
-    <span>Back</span>
+    <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11.98,20.5q-3.02,0-5.32-1.84T3.72,13.95q-0.08-0.3 0.1-0.55t0.51-0.29q0.3-0.04 0.55,0.12t0.34,0.47q0.57,2.32 2.46,3.8T11.98,19q2.92,0 4.96-2.04q2.04-2.04 2.04-4.96q0-2.93-2.04-4.96T11.98,5Q10.34,5 8.91,5.73t-2.47,2H8.31q0.32,0 0.53,0.22T9.06,8.48T8.84,9.02T8.31,9.23H4.88q-0.39,0-0.65-0.26T3.98,8.33V4.9q0-0.32 0.22-0.53T4.73,4.15T5.27,4.37T5.48,4.9V6.52Q6.7,5.09 8.4,4.29T11.98,3.5q1.77,0 3.32,0.67t2.7,1.82t1.82,2.7T20.48,12t-0.67,3.32t-1.82,2.7t-2.7,1.82T11.98,20.5Zm0.78-8.8l2.75,2.75q0.21,0.21 0.21,0.52T15.51,15.5t-0.53,0.22T14.46,15.5l-2.93-2.93q-0.14-0.14-0.21-0.3t-0.07-0.34V7.75q0-0.32 0.22-0.53T12.01,7t0.53,0.22t0.22,0.53V11.7Z"/></svg></span>
+    
 </button>
  <div class="header-info">
   <div class="header-name" id="headerName">User name</div>
@@ -588,7 +540,12 @@ body.light-theme .menu-sheet{background:rgba(255,255,255,.95)}
  <div class="inputarea">
     <input id="messageInput" type="text" placeholder="Message" autocomplete="off">
     <button class="composer-btn send-btn" onclick="sendMessage()" aria-label="Send">
-    <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Circular border (curved) -->
+  <circle cx="0" cy="0" r="0" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+  <!-- Paper plane -->
+  <path fill="#FFFFFF" d="M81.486,130.178,52.2,120.636s-3.5-1.42-2.373-4.64c.232-.664.7-1.229,2.1-2.2,6.489-4.523,120.106-45.36,120.106-45.36s3.208-1.081,5.1-.362a2.766,2.766,0,0,1,1.885,2.055,9.357,9.357,0,0,1,.254,2.585c-.009.752-.1,1.449-.169,2.542-.692,11.165-21.4,94.493-21.4,94.493s-1.239,4.876-5.678,5.043A8.13,8.13,0,0,1,146.1,172.5c-8.711-7.493-38.819-27.727-45.472-32.177a1.27,1.27,0,0,1-.546-.9c-.093-.469.417-1.05.417-1.05s52.426-46.6,53.821-51.492c.108-.379-.3-.566-.848-.4-3.482,1.281-63.844,39.4-70.506,43.607A3.21,3.21,0,0,1,81.486,130.178Z"/>
+</svg>
     </button>
  </div>
   <button class="composer-btn" onclick="shareAmount()" aria-label="Share">
