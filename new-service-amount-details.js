@@ -36,7 +36,7 @@ const ACCOUNTS={
  "Deepak Tallapudi":{
   password:"Deepak@1",
   displayName:"Deepak Tallapudi",
-  premiumType:"Premium",
+  premiumType:"Normal",
   fixedInterest:0,
   customui:"no",
   showCustomContent:"yes",
