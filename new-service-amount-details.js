@@ -21,9 +21,16 @@ const ACCOUNTS={
    {amount:155000,interest:4500,borrowed:"08-09-2024",return:"08-10-2026",overdueFee:50},
   ],
   access:{
-   "Delay It":true,"Split Pay":true,"Buy Limit":true,
-   "Pre-Saver":false,"Lendlink-Mid":false,"Mining bot":false,
-   "BotPay":false,"Tomar Juntos":false,"BsRora-Atdo":false,"STL":false
+     "Delay It":true,
+//    "Split Pay":true,
+   "Buy Limit":true,
+   "Pre-Saver":true,
+//    "Lendlink-Mid":false,
+//    "Mining bot":false,
+   "BotPay":false,
+   "Tomar Juntos":false,
+//    "BsRora-Atdo":false,
+//    "STL":false
   }
  },
  "Deepak Tallapudi":{
@@ -48,7 +55,7 @@ const ACCOUNTS={
    "Delay It":true,
 //    "Split Pay":true,
    "Buy Limit":true,
-   "Pre-Saver":false,
+   "Pre-Saver":true,
 //    "Lendlink-Mid":false,
 //    "Mining bot":false,
    "BotPay":false,
