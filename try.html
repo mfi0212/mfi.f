@@ -31,7 +31,7 @@ html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text)
 body{overflow:hidden}
 button,input{font:inherit}
 button{border:0;color:inherit;cursor:pointer}
-#app{height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+#app{height:100dvh;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 .hidden{display:none!important}
 button,input,a{
   transition: all 0.1s ease-in-out;
@@ -299,7 +299,7 @@ content: "";
   background: var(--bg);
   border-bottom-left-radius: 10px;
 }
-.selection-bubble{    background: var(--blue);
+.selection-bubble{background: var(--blue);
     text-decoration: underline 1.5px;
     text-underline-position: from-font;
     max-width: fit-content;
@@ -309,7 +309,8 @@ content: "";
     font-weight: 500;
     corner-shape: superellipse(1.1);
     border-radius: 53px;
-    border-bottom-right-radius: 5px;}
+    border-bottom-right-radius: 5px;
+    color: white;}
 
 .detail-card{
     width: fit-content;
@@ -463,7 +464,7 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
     background: rgb(0 0 0 / 27%);
     z-index: 1000;
     display: flex;
-    align-items: flex-end;}
+    align-items: flex-end;    justify-content: center;}
 .menu-sheet{
     width: 100%;
     max-height: 60%;
@@ -471,7 +472,7 @@ box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ff
     background: #141414;
     backdrop-filter: blur(25px);
     scrollbar-width: none;
-    padding: 10px;
+    padding: 10px;    max-width: 700px;
     box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
     border-top: solid 0.2px #0000002b;
     border-bottom: solid 0.2px #0000002b;
