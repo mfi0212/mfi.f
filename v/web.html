@@ -517,7 +517,7 @@ function openSettings(){
      <div style="font-size:12px">Choose your accent color</div>
     </div>
     <input id="mainColorPicker" type="color"
-     value="${localStorage.getItem('vsl_main_color_'+account.displayName)||'#3478f6'}"
+     value="${localStorage.getItem('vsl_main_color_'+account.displayName)||'blue'}"
      oninput="setMainColor(this.value)">
    </div>
   </div>
@@ -549,7 +549,7 @@ function applyPreferences(){
 
  document.documentElement.style.setProperty(
   "--blue",
-  localStorage.getItem("vsl_main_color_"+account.displayName)||"#3478f6"
+  localStorage.getItem("vsl_main_color_"+account.displayName)||"blue"
  );
 }
 
