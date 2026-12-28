@@ -33,8 +33,13 @@ button,input{font:inherit}
 button{border:0;color:inherit;cursor:pointer}
 #app{height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 .hidden{display:none!important}
+button,input,a{
+  transition: all 0.1s ease-in-out;
+}
+    button:active,input:active,a:active {
+    transform: scale(0.90);
+}
 
-/* LOGIN */
 #loginScreen{position:absolute;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:25px}
 .login-card{width:100%;max-width:360px;text-align:center}
 .login-logo{border-radius: 50%;
